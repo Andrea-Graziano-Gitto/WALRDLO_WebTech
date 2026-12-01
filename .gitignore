@@ -1,5 +1,14 @@
-#keep only the .py and the pngs inside houses,people,urbanObject directories, do not look for .py inside any folder but the root directory
-/*.py
-houses/*.png
-people/*.png
-urbanObject/*.png
+
+*
+
+!.gitignore
+
+!/*.py
+
+!houses/
+!people/
+!urbanObject/
+
+!houses/*.png
+!people/*.png
+!urbanObject/*.png
