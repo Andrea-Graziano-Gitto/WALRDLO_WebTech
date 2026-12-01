@@ -19,6 +19,7 @@ CORNER_CANDIDATE = "L"
 # ============================================================
 
 def get_neighborhood(matrix, r, c):
+    """Return the 4-connected neighbors (N, S, E, W) of cell (r, c)."""
     rows = len(matrix)
     cols = len(matrix[0]) if rows else 0
 
@@ -35,6 +36,7 @@ def get_neighborhood(matrix, r, c):
 # ============================================================
 
 def classify_sidewalk(neighborhood):
+    """Classify a sidewalk cell into a border/corner/inner code based on adjacent road tiles."""
     border_codes = {"N": "5", "E": "6", "S": "7", "W": "8"}
     road_directions = {
         direction
@@ -184,6 +186,7 @@ def generate_region_mask(
 
 
 def generate_sidewalks_mask(landscape):
+    """Generate a 9-code orientation mask for sidewalk tiles."""
     return generate_region_mask(
         landscape,
         target_symbols=SIDEWALK,
@@ -197,6 +200,7 @@ def generate_sidewalks_mask(landscape):
 # ============================================================
 
 def matrix_to_string(matrix):
+    """Convert a 2D character matrix into a newline-separated string."""
     return "\n".join("".join(row) for row in matrix)
 
 

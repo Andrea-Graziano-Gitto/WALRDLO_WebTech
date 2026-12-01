@@ -13,8 +13,8 @@ from TreeMap import generate_tree_map
 renderer = importlib.import_module("2dImage")
 
 MAP_CONFIG = {
-    "map_width": 30,
-    "map_height": 30,
+    "map_width": 10,
+    "map_height": 10,
     "population_density": 0.9,
 
     # None uses today's UTC date; "random" generates a random seed.
@@ -23,7 +23,7 @@ MAP_CONFIG = {
 
     "tile_w": 32,
     "tile_h": 16,
-    "render_scale": 6.0,
+    "render_scale": 8.0,
 
     "output_path": "landscape_iso.png",
 }
@@ -34,6 +34,7 @@ def generate_map(
     return_seed=False,
     return_population=False,
 ):
+    """Orchestrate terrain, tree, and population generation and render the isometric PNG."""
     if config is None:
         config = MAP_CONFIG
 

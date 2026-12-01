@@ -33,6 +33,7 @@ PERSON_ASSETS = tuple(
 
 
 def _is_2x2_house(house):
+    """Return True if the given house object represents a 2x2 footprint."""
     if house is None:
         return False
     preset = getattr(house, "preset_name", None)
@@ -42,6 +43,7 @@ def _is_2x2_house(house):
 
 
 def _walkable_cells_from_occlusion(land, occlusion):
+    """Return a list of (row, col) coordinates that are walkable and not occluded."""
     rows = len(land)
     cols = len(land[0]) if rows else 0
     return [
@@ -59,6 +61,7 @@ def generate_occlusion_map(
     houses_by_cell=None,
     house_2x2_padding=None,
 ):
+    """Build an occlusion grid ('J') behind houses and trees."""
     if padding < 0:
         raise ValueError("padding must be non-negative")
     if house_2x2_padding is None:
@@ -118,6 +121,7 @@ def generate_population_map(
     special_padding=SPECIAL_OCCLUSION_PADDING,
     special_2x2_padding=SPECIAL_2X2_PADDING,
 ):
+    """Deterministically place people sprites and one special character ('g1') on walkable cells."""
     if not 0 <= density <= 1:
         raise ValueError("density must be between 0 and 1")
     if SPECIAL_PERSON_ASSET not in PERSON_ANCHORS:
@@ -127,22 +131,33 @@ def generate_population_map(
 
     rows = len(land)
     cols = len(land[0]) if rows else 0
+    tree_occlusion = (
+        generate_tree_occlusion_map(tree_map)
+        if tree_map is not None
+        else None
+    )
     people_occlusion = generate_occlusion_map(
         land,
         padding=padding,
-        tree_map=tree_map,
+        tree_map=None,
         houses_by_cell=houses_by_cell,
         house_2x2_padding=people_2x2_padding,
-    )
-    people_walkable_cells = _walkable_cells_from_occlusion(
-        land, people_occlusion
     )
     special_occlusion = generate_occlusion_map(
         land,
         padding=special_padding,
-        tree_map=tree_map,
+        tree_map=None,
         houses_by_cell=houses_by_cell,
         house_2x2_padding=special_2x2_padding,
+    )
+    if tree_occlusion is not None:
+        for r in range(rows):
+            for c in range(cols):
+                if tree_occlusion[r][c]:
+                    people_occlusion[r][c] = "J"
+                    special_occlusion[r][c] = "J"
+    people_walkable_cells = _walkable_cells_from_occlusion(
+        land, people_occlusion
     )
     special_walkable_cells = _walkable_cells_from_occlusion(
         land, special_occlusion
@@ -179,10 +194,12 @@ def generate_population_map(
 
 
 def print_population(population):
+    """Print the population grid to stdout."""
     for row in population:
         print(" ".join(row))
 
 
 def print_occlusion(occlusion):
+    """Print the occlusion grid to stdout."""
     for row in occlusion:
         print(" ".join(row))

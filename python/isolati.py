@@ -1,5 +1,6 @@
 
 import hashlib
+from utils import next_hash_int as _next_hash_int
 
 
 # ============================================================
@@ -52,12 +53,11 @@ CLUSTER_CONSTRAINTS = {
 # HASH DETERMINISTICO
 # ============================================================
 
-def _next_hash_int(seed_bytes):
-    digest = hashlib.sha256(seed_bytes).hexdigest()
-    return int(digest, 16), digest.encode("utf-8")
+
 
 
 def _deterministic_shuffle(items, state_bytes, tag):
+    """Deterministically shuffle a list using SHA-256 hashing."""
     arr = list(items)
 
     for i in range(len(arr) - 1, 0, -1):
@@ -85,6 +85,7 @@ def _can_place(
     rows=None,
     cols=None,
 ):
+    """Check whether a cluster of size (h, w) at (r0, c0) fits within bounds and min_gap."""
     r1 = r0 + h - 1
     c1 = c0 + w - 1
 
@@ -113,7 +114,7 @@ def _can_place(
 
 
 def _allowed_clusters_for_map(clusters, rows, cols):
-
+    """Filter cluster shapes that fit within 70% of the map dimensions."""
     max_h = max(2, int(rows * 0.7))
     max_w = max(2, int(cols * 0.7))
 
@@ -136,6 +137,7 @@ def _allowed_clusters_for_map(clusters, rows, cols):
 
 
 def _get_placement_gap(rows, cols):
+    """Return the configured (min_gap, max_gap) for cluster placement."""
     del rows, cols
 
     return (
@@ -149,7 +151,7 @@ def _get_placement_gap(rows, cols):
 # ============================================================
 
 def _stamp_cluster(landscape, r0, c0, h, w, char="O"):
-
+    """Stamp a rectangular cluster of characters onto the landscape grid."""
     rows = len(landscape)
     cols = len(landscape[0])
 
@@ -171,7 +173,7 @@ def _stamp_cluster(landscape, r0, c0, h, w, char="O"):
 # ============================================================
 
 def generate_clusters(landscape, seed=None):
-
+    """Deterministically place city block clusters ('O') on the landscape grid."""
     min_gap = CLUSTER_CONSTRAINTS["min_gap"]
     max_gap = CLUSTER_CONSTRAINTS["max_gap"]
 
@@ -468,7 +470,7 @@ def generate_clusters(landscape, seed=None):
 
 
 def roadpadding(landscape):
-    """Aggiunge una fascia di padding stradale attorno agli elementi urbani."""
+    """Add a road padding border ('P') around urban elements."""
     rows = len(landscape)
     cols = len(landscape[0]) if rows else 0
     padding_cells = set()

@@ -2,6 +2,7 @@
 import colorsys
 
 def _hex_to_rgb(color):
+    """Convert a 6-digit hex color string into an (R, G, B) tuple."""
     value = color.lstrip("#")
     if len(value) != 6:
         raise ValueError("color must be a six-digit hexadecimal value")
@@ -77,7 +78,7 @@ def build_palette_roles(base_color, count=10):
 import colorsys
 
 def derive_person_color(environment_hex):
-   
+    """Return the person silhouette color derived from the environment hex."""
     if environment_hex.lower() == "#5b75a5":
         return "#202546"
     return "#202546"  # Default color for people if not matched

@@ -1,14 +1,22 @@
-
 *
 
 !.gitignore
 
-!/*.py
+!python/
+!python/*.py
 
-!houses/
-!people/
-!urbanObject/
+!assets/
+!assets/houses/
+!assets/people/
+!assets/urbanObject/
+!assets/houses/*.png
+!assets/people/*.png
+!assets/urbanObject/*.png
 
-!houses/*.png
-!people/*.png
-!urbanObject/*.png
+!website/
+!website/html/
+!website/css/
+!website/js/
+!website/html/**
+!website/css/**
+!website/js/**
