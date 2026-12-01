@@ -13,8 +13,8 @@ from TreeMap import generate_tree_map
 renderer = importlib.import_module("2dImage")
 
 MAP_CONFIG = {
-    "map_width": 10,
-    "map_height": 10,
+    "map_width": 20,
+    "map_height": 20,
     "population_density": 0.9,
 
     # None uses today's UTC date; "random" generates a random seed.
