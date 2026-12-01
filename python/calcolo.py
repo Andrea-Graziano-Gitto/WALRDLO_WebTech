@@ -4,18 +4,17 @@ from PIL import Image
 import numpy as np
 
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-HOUSE_DIR = os.path.join(BASE_DIR, "houses")
-PEOPLE_DIR = os.path.join(BASE_DIR, "people")
+from utils import HOUSES_DIR, PEOPLE_DIR
+
+HOUSE_DIR = HOUSES_DIR
+PEOPLE_DIR = PEOPLE_DIR
 
 HOUSE_ANCHORS = {}
 PERSON_ANCHORS = {}
 
 
-def calculate_house_anchor(image_path, alpha_threshold=10):
-    """
-    Calcola il vertice Sud della base isometrica di una casa.
-    """
+def _calculate_bottom_center_anchor(image_path, alpha_threshold=10):
+    """Compute the bottom-center non-transparent anchor point of an RGBA image."""
     image = Image.open(image_path).convert("RGBA")
     data = np.array(image)
 
@@ -23,44 +22,31 @@ def calculate_house_anchor(image_path, alpha_threshold=10):
     ys, xs = np.where(alpha > alpha_threshold)
 
     if len(xs) == 0:
-        raise ValueError(f"Immagine vuota: {image_path}")
+        raise ValueError(f"Empty image: {image_path}")
 
     bottom_y = ys.max()
     bottom_xs = xs[ys == bottom_y]
 
-    anchor_x = int(round(
-        (bottom_xs.min() + bottom_xs.max()) / 2
-    ))
+    anchor_x = int(round((bottom_xs.min() + bottom_xs.max()) / 2))
     anchor_y = int(bottom_y)
 
     return anchor_x, anchor_y
+
+
+def calculate_house_anchor(image_path, alpha_threshold=10):
+    """Compute the south vertex of a house's isometric base."""
+    return _calculate_bottom_center_anchor(image_path, alpha_threshold)
 
 
 def calculate_person_anchor(image_path, alpha_threshold=10):
-    """
-    Calcola il punto di appoggio dei piedi di una persona.
-    """
-    image = Image.open(image_path).convert("RGBA")
-    data = np.array(image)
-
-    alpha = data[:, :, 3]
-    ys, xs = np.where(alpha > alpha_threshold)
-
-    if len(xs) == 0:
-        raise ValueError(f"Immagine vuota: {image_path}")
-
-    bottom_y = ys.max()
-    bottom_xs = xs[ys == bottom_y]
-
-    anchor_x = int(round(
-        (bottom_xs.min() + bottom_xs.max()) / 2
-    ))
-    anchor_y = int(bottom_y)
-
-    return anchor_x, anchor_y
+    """Compute the foot contact anchor point of a person sprite."""
+    return _calculate_bottom_center_anchor(image_path, alpha_threshold)
 
 
 def calculate_anchors(directory, anchor_function, verbose=False):
+    """
+    Scan a directory of PNGs and compute anchor points using the given function.
+    """
     anchors = {}
 
     if not os.path.isdir(directory):

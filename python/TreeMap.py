@@ -15,17 +15,19 @@ from fillHouses import (
 from isolati import generate_clusters, roadpadding
 
 
+from utils import next_hash_int as _next_hash_int
+
 TREE_CONFIG = {
     "A": {
-        "image": "urbanObject/A.png",
+        "image": "assets/urbanObject/A.png",
         "weight": 0.45,
     },
     "B": {
-        "image": "urbanObject/B.png",
+        "image": "assets/urbanObject/B.png",
         "weight": 0.5,
     },
     "D": {
-        "image": "urbanObject/D.png",
+        "image": "assets/urbanObject/D.png",
         "weight": 0.05,
     }
 }
@@ -41,12 +43,11 @@ OCCLUSION_MARKER = "J"
 EMPTY_TILE = "."
 
 
-def _next_hash_int(seed_bytes):
-    digest = hashlib.sha256(seed_bytes).hexdigest()
-    return int(digest, 16), digest.encode("utf-8")
+
 
 
 def generate_landscape(cols, rows, seed=None, return_houses=False):
+    """Generate the 2D city grid for standalone tree-map testing."""
     landscape = [["." for _ in range(cols)] for _ in range(rows)]
 
     landscape, placed = generate_clusters(landscape, seed)
@@ -82,6 +83,7 @@ def generate_landscape(cols, rows, seed=None, return_houses=False):
 
 
 def _compute_occlusion(land, padding=OCCLUSION_PADDING):
+    """Compute a boolean occlusion mask behind house ('O') tiles."""
     if padding < 0:
         raise ValueError("padding must be non-negative")
 
@@ -106,6 +108,7 @@ def _compute_occlusion(land, padding=OCCLUSION_PADDING):
 
 
 def generate_tree_occlusion_map(tree_map):
+    """Build a boolean occlusion mask covering trees and their 4-connected neighbors."""
     rows = len(tree_map)
     cols = len(tree_map[0]) if rows else 0
     if any(len(row) != cols for row in tree_map):
@@ -129,12 +132,14 @@ def generate_tree_occlusion_map(tree_map):
 
 
 def _cell_probability(seed_bytes: bytes, tag: str, r: int, c: int) -> float:
+    """Return a deterministic pseudo-random float in [0, 1] for a grid cell."""
     cell_seed = seed_bytes + f":{tag}:{r}:{c}".encode("utf-8")
     digest = hashlib.sha256(cell_seed).digest()
     return int.from_bytes(digest, "big") / ((1 << 256) - 1)
 
 
 def _normalize_tree_weights():
+    """Validate TREE_CONFIG weights and return normalized (tree_type, probability) pairs."""
     if not TREE_CONFIG:
         raise ValueError("TREE_CONFIG must contain at least one tree type")
 
@@ -169,6 +174,7 @@ def generate_tree_map(
     viable_tiles=VIABLE_TILES,
     plaza_saturation: float = PLAZA_SATURATION,
 ):
+    """Deterministically place weighted tree types on unoccluded viable tiles."""
     if not 0 <= saturation <= 1:
         raise ValueError("saturation must be between 0 and 1")
     if not 0 <= plaza_saturation <= 1:
@@ -212,6 +218,7 @@ def generate_tree_map(
 
 
 def print_tree_map(tree_map):
+    """Print the tree map grid to stdout."""
     for row in tree_map:
         print(" ".join(row))
 

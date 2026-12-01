@@ -3,7 +3,8 @@
 
 from dataclasses import dataclass
 from collections import defaultdict
-import hashlib
+import random
+from utils import rect_coords as _rect_coords
 
 
 # ============================================================
@@ -54,22 +55,12 @@ HOUSE_CONSTRAINTS = {
 # FUNZIONI DI SUPPORTO
 # ============================================================
 
-def _rect_coords(r, c, height, width):
-    """
-    Restituisce tutte le coordinate di un rettangolo.
-    """
 
-    return [
-        (r + dr, c + dc)
-        for dr in range(height)
-        for dc in range(width)
-    ]
 
 
 def _ensure_min_three_house_types(house_types):
     """
-    Garantisce la presenza di almeno tre tipologie di case,
-    quando sono disponibili almeno tre preset.
+    Ensure at least three house types are present when at least three presets exist.
     """
 
     available_types = list(PRESETS_BY_NAME.keys())
@@ -98,13 +89,10 @@ def _populate_clusters_with_houses(
     return_houses=False,
 ):
     """
-    Inserisce le case all'interno degli isolati.
+    Place houses inside city block clusters.
 
-    placed_clusters contiene i rettangoli degli isolati
-    restituiti da generate_clusters().
-
-    Le coordinate delle case vengono restituite separatamente
-    dalla mappa.
+    placed_clusters contains the cluster bounding boxes returned by generate_clusters().
+    House coordinates are returned separately from the landscape grid.
     """
 
     seed_bytes = str(seed if seed is not None else "default").encode("utf-8")
@@ -129,9 +117,7 @@ def _populate_clusters_with_houses(
         used = set()
 
         positions = [(r, c) for r in range(r0, r1 + 1) for c in range(c0, c1 + 1)]
-        positions.sort(key=lambda pos: hashlib.sha256(
-            seed_bytes + f":house-position:{cluster_index}:{pos[0]}:{pos[1]}".encode()
-        ).hexdigest())
+        random.Random(f"{seed_bytes!r}:house-position:{cluster_index}").shuffle(positions)
 
         occupied_area = 0
         cluster_houses = []
@@ -151,10 +137,9 @@ def _populate_clusters_with_houses(
                             fitting.append((preset, coords))
             if not fitting:
                 continue
-            fitting.sort(key=lambda item: hashlib.sha256(
-                seed_bytes + f":preset:{cluster_index}:{rr}:{cc}:{item[0]['name']}".encode()
-            ).hexdigest())
-            preset, coords = fitting[0]
+            preset, coords = random.Random(
+                f"{seed_bytes!r}:preset:{cluster_index}:{rr}:{cc}"
+            ).choice(fitting)
             house = House(
                 r0=rr,
                 c0=cc,
@@ -183,10 +168,9 @@ def _populate_clusters_with_houses(
 
 def removeNoneHouses(landscape, houses):
     """
-    Converte in interno marciapiede (B) le celle O che non sono
-    occupate da una casa.
+    Convert unoccupied 'O' cells into inner sidewalk ('B') cells.
 
-    Le celle occupate dalle case rimangono O.
+    Cells occupied by houses remain 'O'.
     """
 
     rows = len(landscape)
@@ -225,8 +209,7 @@ def fill_houses(
     return_houses=True,
 ):
     """
-    Popola gli isolati con le case e trasforma le celle
-    degli isolati non occupate in marciapiedi.
+    Populate clusters with houses and convert unoccupied cluster cells to sidewalks.
     """
 
     landscape, houses = _populate_clusters_with_houses(

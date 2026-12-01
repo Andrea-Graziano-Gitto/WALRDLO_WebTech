@@ -11,20 +11,17 @@ from fillHouses import (
 
 import hashlib
 from datetime import datetime, timezone
-
-
-def _next_hash_int(seed_bytes):
-    digest = hashlib.sha256(seed_bytes).hexdigest()
-    return int(digest, 16), digest.encode("utf-8")
+from utils import next_hash_int as _next_hash_int
 
 
 def print_landscape(landscape):
+    """Print the 2D landscape grid to stdout."""
     for row in landscape:
         print(" ".join(row))
 
 
 def generate_landscape(cols, rows, seed=None, return_houses=False):
-
+    """Generate the full 2D city grid with clusters, crosswalks, plazas, roads, and houses."""
     landscape = [["." for _ in range(cols)] for _ in range(rows)]
 
     landscape, placed = generate_clusters(landscape, seed)
@@ -60,7 +57,7 @@ def generate_landscape(cols, rows, seed=None, return_houses=False):
 
 
 def insert_houses_clusters(landscape, seed=None, return_houses=False):
-    """Compatibilita con i vecchi script: la generazione completa delle case e gia inclusa."""
+    """Compatibility wrapper for older scripts: full house generation is already included."""
     if return_houses:
         return landscape, {}
     return landscape

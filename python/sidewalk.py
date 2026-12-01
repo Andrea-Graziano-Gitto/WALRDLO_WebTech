@@ -92,18 +92,20 @@ PLAZA_DETAILS = {
 
 
 def _next_hash_int(seed_bytes):
+    """Compute the SHA-256 digest of seed_bytes and return (int_value, hex_bytes)."""
     digest = hashlib.sha256(seed_bytes).hexdigest()
     return int(digest, 16), digest.encode("utf-8")
 
 
 def _normalize_seed(seed=None):
+    """Normalize a seed value into an integer for deterministic RNG."""
     effective_seed = seed if seed is not None else datetime.now(timezone.utc).strftime("%Y-%m-%d")
     state_bytes = _next_hash_int(str(effective_seed).encode("utf-8"))[1]
     return random.Random(state_bytes)
 
 
 def get_palette_color(index, palette=PALETTE):
-    """Restituisce il colore HEX all'indice richiesto della palette."""
+    """Return the hex color at the requested palette index."""
     if not isinstance(index, int) or not 0 <= index < len(palette):
         raise ValueError(f"palette index must be between 0 and {len(palette) - 1}")
 
@@ -112,7 +114,7 @@ def get_palette_color(index, palette=PALETTE):
 
 
 def lerp_color(hex_color, factor):
-    """Schiarisce o scurisce un colore HEX."""
+    """Lighten or darken a hex color by factor."""
     h = hex_color.lstrip("#")
     r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
 
@@ -125,6 +127,7 @@ def lerp_color(hex_color, factor):
 
 
 def _get_edge_config(details, palette=PALETTE):
+    """Return the edge configuration (depth, color, width) for a tile."""
     edge_cfg = details.get("edge") or {}
     sides = {
         "north": bool(edge_cfg.get("north", False)),
@@ -142,6 +145,7 @@ def _get_edge_config(details, palette=PALETTE):
 
 
 def _is_edge_cell(r, c, grid_size, sides):
+    """Return True if subtile (r, c) lies on any of the specified border sides."""
     return (
         (sides["north"] and r == 0)
         or (sides["south"] and r == grid_size - 1)
@@ -224,7 +228,7 @@ def subtile_diamond_coords(sx, sy, half_w, half_h, r, c, grid_size=GRID_SIZE, el
 
 
 def draw_subtile(draw, sx, sy, half_w, half_h, r, c, depth, base_hex, scale, grid_size=GRID_SIZE):
-    """Disegna una singola sub-tile con la propria depth e facce laterali."""
+    """Draw a single sub-tile with its own depth and side faces."""
     elev = depth * scale
     top_color = lerp_color(base_hex, 1.08)
     right_color = lerp_color(base_hex, 0.90)
@@ -462,6 +466,7 @@ def generate_plaza_sprites(
 
 
 def generate_sidewalk(scale=12, ss_factor=SS_FACTOR, seed=None):
+    """Render a standalone sidewalk sprite and return the resulting PIL Image."""
     img, _ = _render_sidewalk(
         scale=scale,
         ss_factor=ss_factor,

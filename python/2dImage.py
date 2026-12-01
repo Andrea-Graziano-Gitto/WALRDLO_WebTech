@@ -1,5 +1,6 @@
 import hashlib
 import os
+from utils import HOUSES_DIR, PEOPLE_DIR, PROJECT_ROOT
 import random
 from PIL import Image, ImageDraw, ImageOps
 from landscape import generate_landscape, print_landscape
@@ -43,12 +44,13 @@ VECTOR_COLORS_HEX = {
 
 
 def hex_to_rgba(h, alpha=255):
+    """Convert a hex color string to an (R, G, B, A) tuple."""
     h = h.lstrip("#")
     return tuple(int(h[i : i + 2], 16) for i in (0, 2, 4)) + (alpha,)
 
 
 def lerp_color(hex_color, factor):
-    """Schiarisce (factor > 1) o scurisce (factor < 1) un colore hex."""
+    """Lighten (factor > 1) or darken (factor < 1) a hex color."""
     h = hex_color.lstrip("#")
     r, g, b = (int(h[i : i + 2], 16) for i in (0, 2, 4))
     return (
@@ -60,7 +62,7 @@ def lerp_color(hex_color, factor):
 
 
 def tint_sprite(sprite, tint_color, white_tint=None):
-    """Colora lo sprite con la palette scelta mantenendo solo la luminanza."""
+    """Tint a sprite using the chosen palette while preserving luminance."""
     rgba = sprite.convert("RGBA")
     grayscale = ImageOps.grayscale(rgba)
     shadow_color = tuple(max(0, int(channel * 0.65)) for channel in tint_color)
@@ -88,11 +90,12 @@ def tint_sprite(sprite, tint_color, white_tint=None):
 
 
 def random_house_tint(rng):
-    """Restituisce una tinta dalla palette generata dal colore guida."""
+    """Return a random tint from the house palette."""
     return rng.choice(PALETTE_ROLES["houses"])
 
 
 def diamond_coords(sx, sy, half_w, half_h, elev=0):
+    """Return the 4 isometric diamond vertex coordinates for a tile."""
     return [
         (sx, sy - half_h - elev),
         (sx + half_w, sy - elev),
@@ -102,6 +105,7 @@ def diamond_coords(sx, sy, half_w, half_h, elev=0):
 
 
 def draw_raised_tile(draw, sx, sy, half_w, half_h, elev, base_hex, show_left=True, show_right=True):
+    """Draw a raised isometric tile with optional left and right side faces."""
     top_color = lerp_color(base_hex, 1.07)
     right_color = lerp_color(base_hex, 0.90)
     left_color = lerp_color(base_hex, 0.72)
@@ -128,6 +132,7 @@ def draw_raised_tile(draw, sx, sy, half_w, half_h, elev, base_hex, show_left=Tru
 
 
 def draw_crosswalk(draw, land, r, c, sx, sy, half_w, half_h, street_hex, stripe_hex):
+    """Draw a striped crosswalk tile oriented by 'S' (vertical) or 'H' (horizontal)."""
     rows = len(land)
     cols = len(land[0]) if rows > 0 else 0
     ch = land[r][c]
@@ -181,12 +186,12 @@ BASE_TILE_W = 204.0  # Larghezza nativa del modulo 1x1 nei nuovi asset
 
 
 def load_house_sprites(tile_w=96, scale=None, houses_dir=None):
-    """Carica gli sprite e li scala proporzionalmente alla dimensione del tile isometrico."""
+    """Load house sprites and scale them proportionally to the isometric tile size."""
     if scale is not None:
         tile_w = int(32 * scale)
 
     if houses_dir is None:
-        houses_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "houses")
+        houses_dir = HOUSES_DIR
 
     scale_sprite = tile_w / BASE_TILE_W
     sprites = {}
@@ -213,7 +218,7 @@ def load_house_sprites(tile_w=96, scale=None, houses_dir=None):
 def load_person_sprites(tile_h, people_dir=None):
     """Scale each person sprite while preserving its calculated foot anchor."""
     if people_dir is None:
-        people_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "people")
+        people_dir = PEOPLE_DIR
 
     sprites = {}
     for name, (orig_ax, orig_ay) in PERSON_ANCHORS.items():
@@ -239,6 +244,7 @@ def load_person_sprites(tile_h, people_dir=None):
 
 
 def _calculate_sprite_ground_anchor(sprite):
+    """Compute the bottom-center non-transparent anchor point of a sprite."""
     alpha = sprite.getchannel("A").point(
         lambda value: 255 if value > 10 else 0
     )
@@ -257,6 +263,7 @@ def _calculate_sprite_ground_anchor(sprite):
 
 
 def _person_pixel_scale(tile_h):
+    """Compute the average pixel scale factor for person sprites relative to tile_h."""
     if not PERSON_ANCHORS:
         raise ValueError("Cannot scale tree sprites without person anchors")
     return sum(
@@ -276,7 +283,7 @@ def load_tree_sprites(tile_h, trees_dir=None):
             sprite_path = image_path
         elif trees_dir is None:
             sprite_path = os.path.join(
-                os.path.dirname(os.path.abspath(__file__)),
+                PROJECT_ROOT,
                 image_path,
             )
         else:
@@ -303,7 +310,7 @@ def load_tree_sprites(tile_h, trees_dir=None):
 
 
 def get_house_ground_anchor(house, tile_w, tile_h, offset_x, offset_y):
-    """Calcola il vertice sud esatto del footprint isometrico dell'edificio."""
+    """Compute the exact south vertex of a house's isometric footprint."""
     # La cella più a sud è (r0 + h - 1, c0 + w - 1). Il suo vertice inferiore (Sud) si trova a:
     south_x = (house.c0 - house.r0 + house.w - house.h) * (tile_w / 2)
     south_y = (house.c0 + house.r0 + house.w + house.h - 1) * (tile_h / 2)
@@ -448,6 +455,7 @@ def person_tile_style(seed, row, col, half_w, half_h):
 
 
 def tree_tint(seed, row, col, palette):
+    """Deterministically select a tree tint color from palette for cell (row, col)."""
     seed_bytes = str(seed if seed is not None else "default").encode("utf-8")
     digest = hashlib.sha256(
         seed_bytes + f":tree:{row}:{col}".encode("utf-8")
@@ -456,6 +464,7 @@ def tree_tint(seed, row, col, palette):
 
 
 def tree_scale_for_cell(seed, row, col):
+    """Deterministically compute a scale multiplier for a tree at (row, col)."""
     seed_bytes = str(seed if seed is not None else "default").encode("utf-8")
     digest = hashlib.sha256(
         seed_bytes + f":tree:scale:{row}:{col}".encode("utf-8")

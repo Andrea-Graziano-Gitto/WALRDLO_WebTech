@@ -7,6 +7,7 @@
 # ============================================================
 
 def fill_sidewalks_angles(landscape):
+    """Fill outer diagonal corner cells ('_') around cluster borders."""
     rows = len(landscape)
     cols = len(landscape[0]) if rows else 0
     corner_cells = set()
@@ -34,10 +35,9 @@ def fill_sidewalks_angles(landscape):
 
 def _fill_cluster_borders(landscape, placed_clusters=None):
     """
-    Crea i marciapiedi intorno agli isolati.
+    Create sidewalks around city block clusters.
 
-    Le celle O rappresentano gli isolati.
-    Le celle _ rappresentano i marciapiedi.
+    'O' cells represent clusters; '_' cells represent sidewalks.
     """
 
     rows = len(landscape)
@@ -79,7 +79,7 @@ def _fill_cluster_borders(landscape, placed_clusters=None):
 
 def _rect_coords(r, c, height, width):
     """
-    Restituisce le coordinate di un rettangolo.
+    Return all (row, col) coordinates inside a rectangle.
     """
 
     return [
@@ -91,7 +91,7 @@ def _rect_coords(r, c, height, width):
 
 def _collect_square_empty_clusters(landscape):
     """
-    Individua il quadrato vuoto massimo che parte da ogni cella.
+    Find the largest empty ('.') square starting at each cell using dynamic programming.
     """
 
     rows = len(landscape)
@@ -123,8 +123,7 @@ def _collect_square_empty_clusters(landscape):
 
 def _inner_square_coords(r, c, size, margin=2):
     """
-    Restituisce le coordinate interne di un quadrato,
-    lasciando un margine.
+    Return the inner coordinates of a square, leaving a margin around it.
     """
 
     inner_size = size - margin * 2
@@ -146,10 +145,10 @@ def _inner_square_coords(r, c, size, margin=2):
 
 def _insert_plazas(landscape, max_plazas=None):
     """
-    Inserisce piazze U nelle aree quadrate libere.
+    Insert plazas ('U') into free square areas.
 
-    Le piazze hanno un'area interna da 2x2 a 4x4 e un bordo libero
-    di due celle, così restano separate dalla viabilità circostante.
+    Plazas have a 2x2 to 4x4 inner area and a 2-cell free border
+    so they remain separated from surrounding roads.
     """
 
     empty_clusters = _collect_square_empty_clusters(landscape)
@@ -204,10 +203,10 @@ def _insert_crosswalks(
     width=None,
 ):
     """
-    Inserisce attraversamenti solo nei corridoi tra isolati allineati.
+    Insert crosswalks only in corridors between aligned clusters.
 
-    ``S`` identifica un attraversamento verticale e ``H`` uno orizzontale,
-    così i renderer possono scegliere la direzione delle strisce.
+    'S' marks a vertical crosswalk and 'H' marks a horizontal one,
+    allowing renderers to choose the stripe direction.
     """
 
     if width is not None:
@@ -278,12 +277,10 @@ def apply_map_addons(
     placed_clusters=None,
 ):
     """
-    Applica tutti gli elementi aggiuntivi alla mappa.
-
-    Ordine:
-    1. Bordi e marciapiedi degli isolati.
-    2. Piazze.
-    3. Attraversamenti pedonali.
+    Apply all map add-ons in order:
+    1. Crosswalks.
+    2. Cluster borders and sidewalks.
+    3. Plazas.
     """
     landscape = _insert_crosswalks(
             landscape,
