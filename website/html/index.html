@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#C7DDFC">
+  <title>WALRDLO — Word Puzzle</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../js/script.js" defer></script>
+</head>
+
+<body class="walrdlo-body">
+  <main class="walrdlo-shell">
+    <section class="walrdlo-home" aria-labelledby="walrdlo-title">
+      <div class="walrdlo-logo-frame">
+        <img class="walrdlo-logo" src="../img/logo.svg" alt="WALRDLO character">
+      </div>
+      <h1 class="walrdlo-title" id="walrdlo-title">WALRDLO</h1>
+
+      <div class="walrdlo-modes" role="group" aria-label="Choose a game mode">
+        <a class="walrdlo-mode walrdlo-mode--daily" href="./game.html?mode=daily">
+          Daily
+        </a>
+        <button class="walrdlo-mode walrdlo-mode--infinite" type="button" data-mode="infinite"
+          aria-label="Infinite mode" disabled>
+          <span aria-hidden="true">&infin;</span>
+        </button>
+        <button class="walrdlo-mode walrdlo-mode--story" type="button" data-mode="story" disabled>
+          Story
+        </button>
+      </div>
+      <p class="walrdlo-tagline">
+        <time class="walrdlo-date" id="walrdlo-date"></time>
+      </p>
+      <p class="walrdlo-tagline">
+        Have Fun
+      </p>
+      <p class="walrdlo-status" id="walrdlo-status" role="status" aria-live="polite" hidden></p>
+    </section>
+  </main>
+</body>
+
+</html>

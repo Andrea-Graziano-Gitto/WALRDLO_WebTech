@@ -1,0 +1,353 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: #172033;
+    background: #f5f7fb;
+    font-family: system-ui, sans-serif;
+}
+
+.site-header {
+    min-height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 0 28px;
+    background: #fff;
+    border-bottom: 1px solid #e5e9f0;
+}
+
+.brand {
+    color: inherit;
+    font-size: 19px;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    color: #536078;
+    font-size: 14px;
+}
+
+nav a {
+    color: inherit;
+    text-decoration: none;
+}
+
+nav a:hover,
+nav a:focus-visible {
+    color: #315d9b;
+}
+
+.page {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 28px;
+}
+
+.intro {
+    margin-bottom: 22px;
+}
+
+h1 {
+    margin: 0 0 6px;
+    font-size: 26px;
+}
+
+.intro p {
+    margin: 0;
+    color: #647087;
+}
+
+.workspace {
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e1e6ef;
+    border-radius: 14px;
+    box-shadow: 0 5px 22px #1720330a;
+}
+
+.workspace-bar {
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    border-bottom: 1px solid #e8ecf2;
+}
+
+.workspace-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 650;
+}
+
+.tools {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+button {
+    padding: 7px 11px;
+    color: #263248;
+    background: #fff;
+    border: 1px solid #d6dce7;
+    border-radius: 8px;
+    cursor: pointer;
+    font: inherit;
+}
+
+button:hover {
+    background: #f2f5fa;
+}
+
+button:focus-visible,
+#zoomViewport:focus-visible {
+    outline: 2px solid #315d9b;
+    outline-offset: 2px;
+}
+
+#zoomLabel {
+    min-width: 48px;
+    color: #58657b;
+    font-size: 13px;
+    text-align: center;
+}
+
+#zoomViewport {
+    position: relative;
+    height: min(750px);
+    min-height: 360px;
+    overflow: hidden;
+    background: #8C9EC0;
+    cursor: grab;
+    touch-action: none;
+}
+
+#zoomViewport.dragging {
+    cursor: grabbing;
+}
+
+#zoomContent {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: 0 0;
+}
+
+#zoomImage {
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+footer {
+    padding: 22px 28px;
+    color: #788398;
+    font-size: 13px;
+}
+
+@media (max-width: 650px) {
+    .site-header {
+        padding: 0 16px;
+    }
+
+    nav {
+        gap: 10px;
+        font-size: 12px;
+    }
+
+    .page {
+        padding: 18px 12px;
+    }
+
+    .workspace-bar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #zoomViewport {
+        min-height: 420px;
+    }
+}
+
+/* WALRDLO landing-page tuning knobs; all landing selectors are prefixed to avoid map-page conflicts. */
+:root {
+    --walrdlo-background: #c7ddfc;
+    --walrdlo-navy: #252988;
+    --walrdlo-navy-hover: #1e237a;
+    --walrdlo-surface: #f6f9ff;
+    --walrdlo-logo-height: clamp(9rem, 24vh, 12rem);
+    --walrdlo-mode-height: 2.3rem;
+    --walrdlo-mode-gap: 0.8rem;
+    --walrdlo-mode-radius: 999px;
+    --walrdlo-content-gap: 1.25rem;
+}
+
+.walrdlo-body {
+    min-height: 100dvh;
+    color: var(--walrdlo-navy);
+    background: var(--walrdlo-background);
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.walrdlo-shell {
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: clamp(1.5rem, 5vh, 3.5rem) 1rem;
+}
+
+.walrdlo-home {
+    display: flex;
+    width: min(100%, 32rem);
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+.walrdlo-logo-frame {
+    display: flex;
+    width: 100%;
+    height: var(--walrdlo-logo-height);
+    justify-content: center;
+}
+
+.walrdlo-logo {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.walrdlo-title {
+    margin: 0.45rem 0 var(--walrdlo-content-gap);
+    color: var(--walrdlo-navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.45rem, 3vw, 1.75rem);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+}
+
+.walrdlo-modes {
+    display: flex;
+    max-width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: var(--walrdlo-mode-gap);
+}
+
+.walrdlo-mode {
+    display: inline-flex;
+    min-height: var(--walrdlo-mode-height);
+    align-items: center;
+    justify-content: center;
+    padding: 0 1.45rem;
+    color: var(--walrdlo-navy);
+    background: var(--walrdlo-surface);
+    border: 1.5px solid var(--walrdlo-navy);
+    border-radius: var(--walrdlo-mode-radius);
+    cursor: pointer;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    transition: color 140ms ease, background-color 140ms ease, transform 140ms ease;
+}
+
+.walrdlo-mode--daily {
+    color: #fff;
+    background: var(--walrdlo-navy);
+}
+
+.walrdlo-mode--infinite {
+    min-width: 3.35rem;
+    padding: 0 0.85rem;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.3rem;
+}
+
+.walrdlo-mode:hover:not(:disabled) {
+    color: #fff;
+    background: var(--walrdlo-navy-hover);
+}
+
+.walrdlo-mode--daily:hover:not(:disabled) {
+    color: var(--walrdlo-navy-hover);
+    background: #fff;
+}
+
+.walrdlo-mode:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+.walrdlo-mode:focus-visible {
+    outline: 3px solid var(--walrdlo-surface);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 5px var(--walrdlo-navy);
+}
+
+.walrdlo-mode:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+.walrdlo-mode--daily:disabled {
+    color: var(--walrdlo-navy-hover);
+    background: #fff;
+    opacity: 1;
+}
+
+.walrdlo-date {
+    color: var(--walrdlo-navy);
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+}
+
+.walrdlo-tagline {
+    margin: 0.25rem 0 0;
+    color: var(--walrdlo-navy);
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+}
+
+.walrdlo-modes + .walrdlo-tagline {
+    margin-top: 1.15rem;
+}
+
+.walrdlo-status {
+    margin: 1rem 0 0;
+    color: var(--walrdlo-navy);
+    font-size: 0.95rem;
+}
+
+@media (max-width: 420px) {
+    :root {
+        --walrdlo-mode-gap: 0.55rem;
+        --walrdlo-mode-height: 2.15rem;
+    }
+
+    .walrdlo-mode {
+        padding-inline: 1.1rem;
+        font-size: 0.9rem;
+    }
+
+    .walrdlo-mode--infinite {
+        min-width: 2.9rem;
+        padding: 0 0.7rem;
+    }
+}
