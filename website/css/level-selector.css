@@ -136,11 +136,17 @@
   text-decoration: none;
 }
 
-/* Start Level: static on hover (no color, fill, border, or state change) */
+/* Start Level: inverted palette hover matching Daily button */
 .walrdlo-selector-btn--start {
   color: var(--walrdlo-selector-soft);
   background: var(--walrdlo-selector-navy);
   border-color: var(--walrdlo-selector-navy);
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.walrdlo-selector-btn--start:hover:not(:disabled) {
+  color: var(--walrdlo-selector-navy-deep);
+  background: var(--walrdlo-selector-tint);
 }
 
 .walrdlo-selector-btn--start:disabled {
@@ -261,7 +267,8 @@
   user-select: none;
 }
 
-@media (max-width: 820px), (max-aspect-ratio: 1/1) {
+@media (max-width: 820px),
+(max-aspect-ratio: 1/1) {
   .walrdlo-selector-card {
     grid-template-columns: 1fr;
     grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);

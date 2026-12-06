@@ -5,7 +5,7 @@
   --walrdlo-game-navy-hover: #1e237a;
   --walrdlo-game-light: #f6f9ff;
   --walrdlo-game-divider: #252988;
-  --walrdlo-game-overlay: rgb(37 41 136 / 58%);
+  --walrdlo-game-overlay: rgb(37 41 136 / 97%);
   --walrdlo-game-topbar-height: clamp(5rem, 11vh, 7rem);
   --walrdlo-game-bottombar-height: clamp(8rem, 22vh, 14rem);
   --walrdlo-game-logo-height: 100%;
@@ -171,8 +171,13 @@
   text-align: center;
 }
 
-.walrdlo-game-start:hover {
-  background: rgb(37 41 136 / 66%);
+.walrdlo-game-start span {
+  display: inline-block;
+  transition: transform 140ms ease;
+}
+
+.walrdlo-game-start:hover span {
+  transform: scale(1.06);
 }
 
 .walrdlo-game-start[hidden] {
