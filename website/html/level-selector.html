@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#C7DDFC">
+  <title>WALRDLO — Level Selector</title>
+  <link rel="stylesheet" href="../css/game.css">
+  <link rel="stylesheet" href="../css/level-selector.css">
+  <script src="../js/level-selector.js" defer></script>
+</head>
+<body class="walrdlo-game-body">
+  <div class="walrdlo-game walrdlo-selector">
+    <header class="walrdlo-game-topbar">
+      <a class="walrdlo-game-brand" href="./index.html" aria-label="WALRDLO home">
+        <img src="../img/logo.svg" alt="WALRDLO logo">
+      </a>
+
+      <nav class="walrdlo-game-actions" aria-label="Game actions">
+        <button class="walrdlo-game-action" type="button" aria-label="Reserved action one" disabled></button>
+        <button class="walrdlo-game-action" type="button" aria-label="Reserved action two" disabled></button>
+        <button class="walrdlo-game-action" type="button" aria-label="Reserved action three" disabled></button>
+        <a class="walrdlo-game-action walrdlo-game-action--home" href="./index.html" aria-label="Return home">
+          Home
+        </a>
+      </nav>
+    </header>
+
+    <main class="walrdlo-selector-stage">
+      <section class="walrdlo-selector-card" aria-labelledby="walrdlo-level-title">
+        <div class="walrdlo-selector-preview">
+          <img
+            id="walrdlo-level-image"
+            src="../../landscape_iso.png"
+            alt="Level preview"
+            draggable="false"
+          >
+        </div>
+
+        <div class="walrdlo-selector-details">
+          <h1 class="walrdlo-selector-title" id="walrdlo-level-title">Level 7 - Friendly City</h1>
+
+          <div class="walrdlo-selector-badges">
+            <span class="walrdlo-selector-badge" id="walrdlo-level-size">Size 20x20</span>
+            <span class="walrdlo-selector-badge" id="walrdlo-level-crowd">Crowd High</span>
+            <span class="walrdlo-selector-badge" id="walrdlo-level-reward">+15 coins</span>
+          </div>
+
+          <div class="walrdlo-selector-cta">
+            <button class="walrdlo-selector-btn walrdlo-selector-btn--start" id="walrdlo-level-start" type="button">
+              Start Level
+            </button>
+            <a class="walrdlo-selector-btn walrdlo-selector-btn--back" href="./index.html">
+              Back
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="walrdlo-game-bottombar walrdlo-selector-bottombar">
+      <div class="walrdlo-selector-track" id="walrdlo-level-track" role="listbox" aria-label="Select a level"></div>
+    </footer>
+  </div>
+</body>
+</html>

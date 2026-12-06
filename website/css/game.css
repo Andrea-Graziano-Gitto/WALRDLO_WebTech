@@ -33,7 +33,7 @@
   width: 100%;
   height: 100dvh;
   min-height: 0;
-  padding-top: clamp(2rem, 6.4dvh, 6rem);
+  padding-top: clamp(2rem, 5.4dvh, 6rem);
   padding-bottom: clamp(1rem, 2.9dvh, 2.5rem);
   grid-template-rows: var(--walrdlo-game-topbar-height) minmax(0, 1fr) var(--walrdlo-game-bottombar-height);
   overflow: hidden;
@@ -63,7 +63,7 @@
 .walrdlo-game-brand img {
   display: block;
   width: auto;
-  max-width: 20vw;
+  max-width: none;
   height: 100%;
   object-fit: contain;
   object-position: bottom;
@@ -217,9 +217,14 @@
   :root {
     --walrdlo-game-action-size: 2.35rem;
     --walrdlo-game-action-gap: 0.35rem;
-    --walrdlo-game-logo-height: 2.4rem;
     --walrdlo-game-bottombar-height: 6rem;
     --walrdlo-game-seed-size: 0.85rem;
+  }
+
+  .walrdlo-game-bottombar {
+    padding-top: 0;
+    justify-content: center;
+    gap: 0.45rem;
   }
 
   .walrdlo-game-action--home {
