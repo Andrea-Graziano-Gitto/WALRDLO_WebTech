@@ -310,6 +310,14 @@
   transform: scale(1.06);
 }
 
+.walrdlo-game-start:disabled {
+  cursor: wait;
+}
+
+.walrdlo-game-start:disabled span {
+  transform: none;
+}
+
 .walrdlo-game-start[hidden] {
   display: none;
 }

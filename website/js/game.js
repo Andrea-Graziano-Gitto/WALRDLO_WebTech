@@ -13,8 +13,7 @@
       peopleJson: '../../landscape_iso_people.json',
       levelsDir: '../../assets/levels',
       logo: '../img/logo.svg'
-    },
-    fallbackSeed: '02-12-26'
+    }
   };
 
   const game = document.getElementById('walrdlo-game');
@@ -24,6 +23,7 @@
   const content = document.getElementById('walrdlo-game-content');
   const image = document.getElementById('walrdlo-game-map');
   const startButton = document.getElementById('walrdlo-game-start');
+  const startLabel = startButton && startButton.querySelector('span');
   const timer = document.getElementById('walrdlo-game-timer');
   const seedLabel = document.getElementById('walrdlo-game-seed');
   const sceneTitle = document.getElementById('walrdlo-game-title');
@@ -35,11 +35,10 @@
   const winNext = document.getElementById('walrdlo-win-next');
   const negativeFeedback = document.getElementById('walrdlo-negative-feedback');
 
-  if (!viewport || !content || !image || !startButton || !timer || !seedLabel || !sceneTitle || !status) return;
+  if (!viewport || !content || !image || !startButton || !startLabel || !timer || !seedLabel || !sceneTitle || !status) return;
 
   const urlParams = new URLSearchParams(window.location.search);
   const levelParam = urlParams.get('level');
-  const seedParam = urlParams.get('seed');
   let mode = urlParams.get('mode') || (levelParam ? 'story' : 'daily');
   let startedAt = null;
   let timerIntervalId = null;
@@ -52,8 +51,11 @@
   let pointerMoved = false;
   let pointerX = 0;
   let pointerY = 0;
-  let usingFallbackImage = true;
   let peopleColliders = [];
+  let sceneReady = false;
+  let imageReady = false;
+  let sceneSeed = '';
+  let readyMessage = '';
   let negativeFeedbackTimeoutId = null;
   const DRAG_THRESHOLD_PX = 5;
 
@@ -75,18 +77,34 @@
   });
   if (logoImage) logoImage.src = config.assets.logo;
   if (levelParam) {
-    usingFallbackImage = false;
-    image.src = `${config.assets.levelsDir}/${encodeURIComponent(levelParam)}.png`;
     sceneTitle.textContent = `WALRDLO Level ${levelParam}`;
     document.title = `WALRDLO — Level ${levelParam}`;
-    seedLabel.textContent = `Seed : ${seedParam || `LVL-${String(levelParam).padStart(2, '0')}`}`;
-  } else {
-    image.src = config.assets.placeholderImage;
-    seedLabel.textContent = `Seed : ${seedParam || config.fallbackSeed}`;
   }
 
   function showStatus(message) {
     status.textContent = message;
+  }
+
+  function setLoading() {
+    game.dataset.state = 'loading';
+    startButton.disabled = true;
+    startLabel.textContent = 'Level loading';
+    seedLabel.textContent = '';
+    sceneReady = false;
+    imageReady = false;
+    sceneSeed = '';
+    peopleColliders = [];
+  }
+
+  function updateReadiness() {
+    const hasTarget = peopleColliders.some(person => person.event === 'positive');
+    if (!sceneReady || !imageReady || !hasTarget || !sceneSeed) return;
+
+    game.dataset.state = 'ready';
+    startButton.disabled = false;
+    startLabel.textContent = 'Tap to start the time';
+    seedLabel.textContent = `Seed : ${sceneSeed}`;
+    showStatus(readyMessage);
   }
 
   function renderMap() {
@@ -157,7 +175,7 @@
   }
 
   function startGame() {
-    if (game.dataset.state === 'active' || game.dataset.state === 'won') return;
+    if (game.dataset.state !== 'ready' || startButton.disabled) return;
 
     game.dataset.state = 'active';
     startButton.hidden = true;
@@ -182,7 +200,13 @@
       winTime.textContent = timer.textContent;
       winTime.dateTime = timer.dateTime;
     }
-    if (winNext && mode === 'story' && levelParam) {
+    if (winNext && (mode === 'infinite' || mode === 'endless')) {
+      winNext.textContent = 'Next Level';
+      winNext.href = './game.html?mode=infinite';
+    } else if (winNext && mode === 'daily') {
+      winNext.textContent = 'Next Level';
+      winNext.href = './leaderboard.html';
+    } else if (winNext && mode === 'story' && levelParam) {
       const currentLevel = Number(levelParam);
       if (Number.isFinite(currentLevel) && currentLevel < 10) {
         winNext.textContent = 'Next Level';
@@ -196,6 +220,23 @@
       winWidget.hidden = false;
     }
     showStatus('Found g1! You win.');
+
+    if (window.walrdloApi) {
+      const elapsedSeconds = startedAt ? Math.max(0, Math.floor((Date.now() - startedAt) / 1000)) : 0;
+      const payload = {
+        mode,
+        elapsed_seconds: elapsedSeconds,
+        seed: seedLabel.textContent.replace(/^Seed : /, '')
+      };
+      if (mode === 'story' && levelParam) {
+        payload.level_id = Number(levelParam);
+      }
+      window.walrdloApi.completeGame(payload).catch(error => {
+        if (error.status !== 401) {
+          console.error('WALRDLO completion sync failed:', error);
+        }
+      });
+    }
   }
 
   function triggerNegativeFeedback() {
@@ -250,51 +291,69 @@
   }
 
   function applySceneData(data) {
+    const imageUrl = typeof data.image_url === 'string' ? data.image_url : '';
+    const seed = typeof data.seed === 'string' || typeof data.seed === 'number'
+      ? String(data.seed)
+      : '';
+    const colliders = Array.isArray(data.people) ? buildCapsuleColliders(data.people) : [];
+    if (!imageUrl || !seed || !colliders.some(person => person.event === 'positive')) {
+      throw new Error('The scene response is missing its image, seed, or target.');
+    }
+
     if (typeof data.mode === 'string' && data.mode) mode = data.mode;
     updateSceneName();
-    if (typeof data.seed === 'string' || typeof data.seed === 'number') {
-      seedLabel.textContent = `Seed : ${data.seed}`;
-    }
     if (typeof data.title === 'string' && data.title) {
       sceneTitle.textContent = data.title;
       document.title = `${data.title} | WALRDLO`;
     }
-    if (typeof data.image_url === 'string' && data.image_url) {
-      usingFallbackImage = false;
-      image.src = data.image_url;
-    }
-    if (Array.isArray(data.people)) {
-      peopleColliders = buildCapsuleColliders(data.people);
-    }
+    readyMessage = '';
+    sceneSeed = seed;
+    peopleColliders = colliders;
+    sceneReady = true;
+    imageReady = false;
+    image.src = imageUrl;
   }
 
-  async function loadLocalPeopleData() {
-    const candidates = levelParam
-      ? [`${config.assets.levelsDir}/${encodeURIComponent(levelParam)}.json`, config.assets.peopleJson]
-      : [config.assets.peopleJson];
+  async function loadLocalSceneData() {
+    const peopleUrl = levelParam
+      ? `${config.assets.levelsDir}/${encodeURIComponent(levelParam)}.json`
+      : config.assets.peopleJson;
+    const imageUrl = levelParam
+      ? `${config.assets.levelsDir}/${encodeURIComponent(levelParam)}.png`
+      : config.assets.placeholderImage;
 
-    for (const url of candidates) {
-      try {
-        const response = await fetch(url, { headers: { Accept: 'application/json' } });
-        if (!response.ok) continue;
-        const data = await response.json();
-        if (data && (typeof data.seed === 'string' || typeof data.seed === 'number')) {
-          seedLabel.textContent = `Seed : ${data.seed}`;
-        }
-        if (data && Array.isArray(data.people)) {
-          peopleColliders = buildCapsuleColliders(data.people);
-          return;
-        }
-      } catch (error) {
-        console.error(`WALRDLO local people JSON failed (${url}):`, error);
+    try {
+      const response = await fetch(peopleUrl, { headers: { Accept: 'application/json' } });
+      if (!response.ok) {
+        throw new Error(`Local scene request failed (${response.status}).`);
       }
+
+      const data = await response.json();
+      const seed = typeof data.seed === 'string' || typeof data.seed === 'number'
+        ? String(data.seed)
+        : '';
+      const colliders = Array.isArray(data.people) ? buildCapsuleColliders(data.people) : [];
+      if (!seed || !colliders.some(person => person.event === 'positive')) {
+        throw new Error('The local scene is missing its seed or target.');
+      }
+
+      readyMessage = 'Offline scene loaded from local assets.';
+      sceneSeed = seed;
+      peopleColliders = colliders;
+      sceneReady = true;
+      imageReady = false;
+      image.src = imageUrl;
+    } catch (error) {
+      console.error(`WALRDLO local scene data failed (${peopleUrl}):`, error);
+      showStatus('Unable to load the level.');
     }
   }
 
   async function loadSceneData() {
     try {
-      const separator = config.api.sceneEndpoint.includes('?') ? '&' : '?';
-      const url = `${config.api.baseUrl}${config.api.sceneEndpoint}${separator}mode=${encodeURIComponent(mode)}`;
+      const params = new URLSearchParams({ mode });
+      if (levelParam) params.set('level', levelParam);
+      const url = `${config.api.baseUrl}${config.api.sceneEndpoint}?${params.toString()}`;
       const response = await fetch(url, { headers: { Accept: 'application/json' } });
 
       if (!response.ok) {
@@ -306,25 +365,24 @@
         throw new Error('Scene response must be a JSON object.');
       }
       applySceneData(data);
-      if (!peopleColliders.length) {
-        await loadLocalPeopleData();
-      }
     } catch (error) {
-      showStatus('Offline scene loaded from the local placeholder.');
       console.error('WALRDLO scene data request failed:', error);
-      await loadLocalPeopleData();
+      if (mode === 'story') {
+        await loadLocalSceneData();
+      } else {
+        showStatus('Unable to load the level.');
+      }
     }
   }
 
-  image.addEventListener('load', fitMap);
+  image.addEventListener('load', () => {
+    imageReady = true;
+    fitMap();
+    updateReadiness();
+  });
   image.addEventListener('error', () => {
-    if (!usingFallbackImage) {
-      usingFallbackImage = true;
-      image.src = config.assets.placeholderImage;
-      showStatus('The scene image could not be loaded; using the local map.');
-      return;
-    }
-    showStatus('The local map image could not be loaded.');
+    setLoading();
+    showStatus('Unable to load the level image.');
   });
 
   startButton.addEventListener('click', startGame);
@@ -425,6 +483,6 @@
   });
 
   window.addEventListener('resize', fitMap);
-  if (image.complete) fitMap();
+  setLoading();
   void loadSceneData();
 })();

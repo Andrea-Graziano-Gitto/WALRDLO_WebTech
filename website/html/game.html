@@ -6,10 +6,11 @@
   <meta name="theme-color" content="#C7DDFC">
   <title>WALRDLO — Daily</title>
   <link rel="stylesheet" href="../css/game.css">
+  <script src="../js/api.js" defer></script>
   <script src="../js/game.js" defer></script>
 </head>
 <body class="walrdlo-game-body">
-  <div class="walrdlo-game" id="walrdlo-game" data-state="ready">
+  <div class="walrdlo-game" id="walrdlo-game" data-state="loading">
     <header class="walrdlo-game-topbar">
       <div class="walrdlo-game-brand-group">
         <a class="walrdlo-game-brand" href="./index.html" aria-label="WALRDLO home">
@@ -45,13 +46,12 @@
           <img
             class="walrdlo-game-map"
             id="walrdlo-game-map"
-            src="../../landscape_iso.png"
             alt="Isometric city map"
             draggable="false"
           >
         </div>
-        <button class="walrdlo-game-start" id="walrdlo-game-start" type="button">
-          <span>Tap to start the time</span>
+        <button class="walrdlo-game-start" id="walrdlo-game-start" type="button" disabled>
+          <span>Level loading</span>
         </button>
 
         <div class="walrdlo-win-widget" id="walrdlo-win-widget" role="dialog" aria-modal="true" aria-labelledby="walrdlo-win-title" hidden>
@@ -72,7 +72,7 @@
 
     <footer class="walrdlo-game-bottombar">
       <time class="walrdlo-game-timer" id="walrdlo-game-timer" datetime="PT0S">00:00:00</time>
-      <p class="walrdlo-game-seed" id="walrdlo-game-seed">Seed : 02-12-26</p>
+      <p class="walrdlo-game-seed" id="walrdlo-game-seed"></p>
     </footer>
 
     <p class="walrdlo-game-visually-hidden" id="walrdlo-game-status" role="status" aria-live="polite"></p>

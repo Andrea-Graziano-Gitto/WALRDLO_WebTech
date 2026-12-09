@@ -106,17 +106,25 @@
     window.location.href = `${WALRDLO_SELECTOR_CONFIG.gameRoute}?${params.toString()}`;
   });
 
-  fetch(WALRDLO_SELECTOR_CONFIG.levelsEndpoint, { cache: "no-store" })
-    .then((res) => {
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return res.json();
-    })
+  const loadLevels = window.walrdloApi
+    ? window.walrdloApi.getLevels().catch(() =>
+        fetch(WALRDLO_SELECTOR_CONFIG.levelsEndpoint, { cache: "no-store" }).then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.json();
+        })
+      )
+    : fetch(WALRDLO_SELECTOR_CONFIG.levelsEndpoint, { cache: "no-store" }).then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      });
+
+  loadLevels
     .then((data) => {
       const items = Array.isArray(data.levels) ? data.levels : [];
       initLevels(items);
     })
     .catch((err) => {
-      console.error("Failed to load levels.json:", err);
+      console.error("Failed to load levels:", err);
       titleEl.textContent = "Unable to load levels";
     });
 })();

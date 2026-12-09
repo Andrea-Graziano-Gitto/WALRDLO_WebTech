@@ -142,6 +142,16 @@ if __name__ == "__main__":
         "--config",
         help="Path to a JSON file containing the map-generator configuration.",
     )
+    parser.add_argument(
+        "--seed-mode",
+        choices=("daily", "random"),
+        help="Use the current UTC date seed for daily maps or a fresh random seed.",
+    )
+    parser.add_argument("--output-path", help="Override the generated PNG path.")
+    parser.add_argument(
+        "--coordinates-output-path",
+        help="Override the generated people JSON path.",
+    )
     args = parser.parse_args()
 
     if args.config:
@@ -149,6 +159,17 @@ if __name__ == "__main__":
             config = json.load(config_file)
         if not isinstance(config, dict):
             parser.error("The configuration JSON must contain an object.")
-        generate_map(config)
     else:
-        generate_map()
+        config = dict(MAP_CONFIG)
+
+    if args.seed_mode == "daily":
+        config["seed"] = None
+    elif args.seed_mode == "random":
+        config["seed"] = "random"
+
+    if args.output_path:
+        config["output_path"] = args.output_path
+    if args.coordinates_output_path:
+        config["coordinates_output_path"] = args.coordinates_output_path
+
+    generate_map(config)
