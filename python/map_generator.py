@@ -1,5 +1,8 @@
-import random
+import argparse
 import importlib
+import json
+import os
+import random
 from datetime import datetime, timezone
 
 from landscape import generate_landscape
@@ -13,8 +16,8 @@ from TreeMap import generate_tree_map
 renderer = importlib.import_module("2dImage")
 
 MAP_CONFIG = {
-    "map_width": 15,
-    "map_height": 15,
+    "map_width": 25,
+    "map_height": 25,
     "population_density": 0.9,
 
     # None uses today's UTC date; "random" generates a random seed.
@@ -23,7 +26,7 @@ MAP_CONFIG = {
 
     "tile_w": 32,
     "tile_h": 16,
-    "render_scale": 2.0,
+    "render_scale": 8.0,
 
     "output_path": "landscape_iso.png",
 }
@@ -84,7 +87,7 @@ def generate_map(
     )
 
     # Render and save the PNG
-    renderer.generate_iso(
+    render_result = renderer.generate_iso(
         land,
         houses_by_cell,
         tile_w=config["tile_w"],
@@ -97,9 +100,28 @@ def generate_map(
         output_path=config["output_path"],
     )
 
+    coordinates_output_path = config.get("coordinates_output_path")
+    if coordinates_output_path is None:
+        output_root, _ = os.path.splitext(config["output_path"])
+        coordinates_output_path = f"{output_root}_people.json"
+
+    coordinates_data = {
+        "schema_version": 1,
+        "image": {
+            "path": config["output_path"],
+            "width": render_result["width"],
+            "height": render_result["height"],
+        },
+        "people": render_result["people"],
+    }
+    with open(coordinates_output_path, "w", encoding="utf-8") as coordinates_file:
+        json.dump(coordinates_data, coordinates_file, indent=2)
+        coordinates_file.write("\n")
+
     # Return only the requested data
     result = {
         "output_path": config["output_path"],
+        "coordinates_output_path": coordinates_output_path,
     }
 
     if return_seed:
@@ -112,4 +134,20 @@ def generate_map(
 
 
 if __name__ == "__main__":
-    generate_map()
+    parser = argparse.ArgumentParser(
+        description="Generate an isometric city PNG and person-coordinate JSON."
+    )
+    parser.add_argument(
+        "--config",
+        help="Path to a JSON file containing the map-generator configuration.",
+    )
+    args = parser.parse_args()
+
+    if args.config:
+        with open(args.config, "r", encoding="utf-8") as config_file:
+            config = json.load(config_file)
+        if not isinstance(config, dict):
+            parser.error("The configuration JSON must contain an object.")
+        generate_map(config)
+    else:
+        generate_map()
