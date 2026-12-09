@@ -16,8 +16,8 @@ from TreeMap import generate_tree_map
 renderer = importlib.import_module("2dImage")
 
 MAP_CONFIG = {
-    "map_width": 25,
-    "map_height": 25,
+    "map_width": 35,
+    "map_height": 35,
     "population_density": 0.9,
 
     # None uses today's UTC date; "random" generates a random seed.
@@ -107,6 +107,7 @@ def generate_map(
 
     coordinates_data = {
         "schema_version": 1,
+        "seed": seed,
         "image": {
             "path": config["output_path"],
             "width": render_result["width"],

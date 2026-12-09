@@ -17,18 +17,12 @@
   let levels = [];
   let selectedLevel = null;
 
-  const FALLBACK_LEVELS = [
-    { id: 1, number: 1, name: "Quiet Harbor", size: "Size 10x10", crowd: "Crowd Low", reward: "+5 coins", status: "completed", image: "../../landscape_iso.png" },
-    { id: 2, number: 2, name: "Sunny Square", size: "Size 12x12", crowd: "Crowd Low", reward: "+8 coins", status: "completed", image: "../../landscape_iso.png" },
-    { id: 3, number: 3, name: "Market Street", size: "Size 14x14", crowd: "Crowd Medium", reward: "+10 coins", status: "completed", image: "../../landscape_iso.png" },
-    { id: 4, number: 4, name: "Old Station", size: "Size 16x16", crowd: "Crowd Medium", reward: "+12 coins", status: "completed", image: "../../landscape_iso.png" },
-    { id: 5, number: 5, name: "Canal District", size: "Size 18x18", crowd: "Crowd Medium", reward: "+12 coins", status: "completed", image: "../../landscape_iso.png" },
-    { id: 6, number: 6, name: "Central Park", size: "Size 18x18", crowd: "Crowd High", reward: "+14 coins", status: "completed", image: "../../landscape_iso.png" },
-    { id: 7, number: 7, name: "Friendly City", size: "Size 20x20", crowd: "Crowd High", reward: "+15 coins", status: "available", image: "../../landscape_iso.png" },
-    { id: 8, number: 8, name: "Neon Crossing", size: "Size 22x22", crowd: "Crowd High", reward: "+20 coins", status: "locked", image: "../../landscape_iso.png" },
-    { id: 9, number: 9, name: "Grand Terminal", size: "Size 24x24", crowd: "Crowd Extreme", reward: "+25 coins", status: "locked", image: "../../landscape_iso.png" },
-    { id: 10, number: 10, name: "Skyline Plaza", size: "Size 26x26", crowd: "Crowd Extreme", reward: "+30 coins", status: "locked", image: "../../landscape_iso.png" }
-  ];
+  imageEl.addEventListener("error", () => {
+    if (!imageEl.dataset.fallbackApplied) {
+      imageEl.dataset.fallbackApplied = "true";
+      imageEl.src = "../../landscape_iso.png";
+    }
+  });
 
   function selectLevel(level) {
     selectedLevel = level;
@@ -37,6 +31,7 @@
     sizeEl.textContent = level.size;
     crowdEl.textContent = level.crowd;
     rewardEl.textContent = level.reward;
+    delete imageEl.dataset.fallbackApplied;
     imageEl.src = level.image;
     imageEl.alt = `Level ${level.number} - ${level.name} preview`;
 
@@ -104,19 +99,24 @@
 
   startBtn.addEventListener("click", () => {
     if (!selectedLevel || selectedLevel.status === "locked") return;
-    window.location.href = `${WALRDLO_SELECTOR_CONFIG.gameRoute}?level=${encodeURIComponent(selectedLevel.id)}`;
+    const params = new URLSearchParams({ level: String(selectedLevel.id) });
+    if (selectedLevel.seed) {
+      params.set("seed", String(selectedLevel.seed));
+    }
+    window.location.href = `${WALRDLO_SELECTOR_CONFIG.gameRoute}?${params.toString()}`;
   });
 
-  fetch(WALRDLO_SELECTOR_CONFIG.levelsEndpoint)
+  fetch(WALRDLO_SELECTOR_CONFIG.levelsEndpoint, { cache: "no-store" })
     .then((res) => {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return res.json();
     })
     .then((data) => {
       const items = Array.isArray(data.levels) ? data.levels : [];
-      initLevels(items.length ? items : FALLBACK_LEVELS);
+      initLevels(items);
     })
-    .catch(() => {
-      initLevels(FALLBACK_LEVELS);
+    .catch((err) => {
+      console.error("Failed to load levels.json:", err);
+      titleEl.textContent = "Unable to load levels";
     });
 })();

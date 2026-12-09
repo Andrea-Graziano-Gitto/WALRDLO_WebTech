@@ -11,9 +11,12 @@
 <body class="walrdlo-game-body">
   <div class="walrdlo-game" id="walrdlo-game" data-state="ready">
     <header class="walrdlo-game-topbar">
-      <a class="walrdlo-game-brand" href="./index.html" aria-label="WALRDLO home">
-        <img src="../img/logo.svg" alt="WALRDLO logo">
-      </a>
+      <div class="walrdlo-game-brand-group">
+        <a class="walrdlo-game-brand" href="./index.html" aria-label="WALRDLO home">
+          <img src="../img/logo.svg" alt="WALRDLO logo">
+        </a>
+        <span class="walrdlo-game-scene-name" id="walrdlo-scene-name">Daily</span>
+      </div>
 
       <nav class="walrdlo-game-actions" aria-label="Game actions">
         <!-- Add inline Heroicons SVGs when these placeholder actions are defined. -->
@@ -50,6 +53,20 @@
         <button class="walrdlo-game-start" id="walrdlo-game-start" type="button">
           <span>Tap to start the time</span>
         </button>
+
+        <div class="walrdlo-win-widget" id="walrdlo-win-widget" role="dialog" aria-modal="true" aria-labelledby="walrdlo-win-title" hidden>
+          <img class="walrdlo-win-logo" src="../img/logo.svg" alt="WALRDLO logo">
+          <div class="walrdlo-win-text">
+            <h2 class="walrdlo-win-title" id="walrdlo-win-title">Found it</h2>
+            <time class="walrdlo-win-time" id="walrdlo-win-time">00:00:00</time>
+          </div>
+          <div class="walrdlo-win-actions">
+            <a class="walrdlo-win-btn walrdlo-win-btn--next" id="walrdlo-win-next" href="./level-selector.html">Next Level</a>
+            <a class="walrdlo-win-btn walrdlo-win-btn--home" href="./index.html">Home</a>
+          </div>
+        </div>
+
+        <div class="walrdlo-negative-feedback" id="walrdlo-negative-feedback" aria-hidden="true" hidden>✕</div>
       </section>
     </main>
 
