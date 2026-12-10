@@ -56,14 +56,17 @@
         body: JSON.stringify({ identifier, password })
       });
     },
-    register(username, email, password) {
+    register(username, password) {
       return request('/api/auth/register', {
         method: 'POST',
-        body: JSON.stringify({ username, email, password })
+        body: JSON.stringify({ username, password })
       });
     },
     logout() {
       return request('/api/auth/logout', { method: 'POST' });
+    },
+    deleteAccount() {
+      return request('/api/auth/account', { method: 'DELETE' });
     }
   };
 })();

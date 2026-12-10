@@ -95,6 +95,113 @@
     });
   }
 
+  function initializeAuthentication() {
+    const page = document.getElementById('walrdlo-page');
+    const overlay = document.getElementById('walrdlo-auth-overlay');
+    const form = document.getElementById('walrdlo-auth-form');
+    const usernameInput = document.getElementById('walrdlo-auth-username');
+    const passwordInput = document.getElementById('walrdlo-auth-password');
+    const message = document.getElementById('walrdlo-auth-message');
+    const usernameLabel = document.getElementById('walrdlo-username');
+    const pageStatus = document.getElementById('walrdlo-status');
+    const logoutButton = document.getElementById('walrdlo-logout');
+    const deleteAccountButton = document.getElementById('walrdlo-delete-account');
+
+    if (!page || !overlay || !form || !usernameInput || !passwordInput || !message ||
+        !usernameLabel || !pageStatus || !logoutButton || !deleteAccountButton) return;
+
+    const submitButton = form.querySelector('button[type="submit"]');
+    if (!submitButton) return;
+
+    function showPage(user) {
+      usernameLabel.textContent = `, ${user.username}`;
+      usernameLabel.hidden = false;
+      page.inert = false;
+      page.removeAttribute('aria-hidden');
+      overlay.hidden = true;
+      pageStatus.hidden = true;
+      pageStatus.textContent = '';
+    }
+
+    function showLogin() {
+      usernameLabel.textContent = '';
+      usernameLabel.hidden = true;
+      page.inert = true;
+      page.setAttribute('aria-hidden', 'true');
+      overlay.hidden = false;
+      usernameInput.focus();
+    }
+
+    function showMessage(text) {
+      message.textContent = text;
+    }
+
+    window.walrdloApi.getMe()
+      .then(({ user }) => {
+        if (user) {
+          showPage(user);
+          return;
+        }
+        usernameInput.focus();
+      })
+      .catch(error => {
+        showMessage('Unable to verify your account. Please log in.');
+        usernameInput.focus();
+        console.error('WALRDLO account check failed:', error);
+      });
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      showMessage('');
+      submitButton.disabled = true;
+
+      try {
+        const { user } = await window.walrdloApi.login(usernameInput.value.trim(), passwordInput.value);
+        showPage(user);
+      } catch (error) {
+        showMessage(error.message);
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
+
+    logoutButton.addEventListener('click', async () => {
+      logoutButton.disabled = true;
+      try {
+        await window.walrdloApi.logout();
+        passwordInput.value = '';
+        showLogin();
+        showMessage('');
+      } catch (error) {
+        pageStatus.textContent = `Logout failed: ${error.message}`;
+        pageStatus.hidden = false;
+        console.error('WALRDLO logout failed:', error);
+      } finally {
+        logoutButton.disabled = false;
+      }
+    });
+
+    deleteAccountButton.addEventListener('click', async () => {
+      const confirmed = window.confirm('Delete your account and all saved progress? This cannot be undone.');
+      if (!confirmed) return;
+
+      deleteAccountButton.disabled = true;
+      try {
+        await window.walrdloApi.deleteAccount();
+        usernameInput.value = '';
+        passwordInput.value = '';
+        showLogin();
+        showMessage('Account deleted. You can create a new account now.');
+      } catch (error) {
+        pageStatus.textContent = `Account deletion failed: ${error.message}`;
+        pageStatus.hidden = false;
+        console.error('WALRDLO account deletion failed:', error);
+      } finally {
+        deleteAccountButton.disabled = false;
+      }
+    });
+  }
+
   function initializeMapWorkspace() {
     const viewport = document.getElementById('zoomViewport');
     const content = document.getElementById('zoomContent');
@@ -233,5 +340,6 @@
   }
 
   initializeLandingPage();
+  initializeAuthentication();
   initializeMapWorkspace();
 })();

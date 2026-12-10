@@ -204,7 +204,7 @@
       winNext.textContent = 'Next Level';
       winNext.href = './game.html?mode=infinite';
     } else if (winNext && mode === 'daily') {
-      winNext.textContent = 'Next Level';
+      winNext.textContent = 'Leaderboard';
       winNext.href = './leaderboard.html';
     } else if (winNext && mode === 'story' && levelParam) {
       const currentLevel = Number(levelParam);
