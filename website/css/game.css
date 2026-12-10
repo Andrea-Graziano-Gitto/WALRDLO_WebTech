@@ -116,11 +116,19 @@
 .walrdlo-game-action--home {
   width: auto;
   min-width: calc(var(--walrdlo-game-action-size) * 1.4);
+  gap: 0.4rem;
   padding: 0 1rem;
   color: #fff;
   background: var(--walrdlo-game-navy);
   border-color: var(--walrdlo-game-navy);
   border-radius: 999px;
+}
+
+.walrdlo-game-action__icon {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
 }
 
 .walrdlo-game-action--home:hover {

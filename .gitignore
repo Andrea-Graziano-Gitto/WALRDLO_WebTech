@@ -5,6 +5,9 @@
 !python/
 !python/*.py
 
+!app/
+!app/*.py
+
 !assets/
 !assets/houses/
 !assets/people/

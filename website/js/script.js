@@ -22,58 +22,57 @@
   };
 
   function initializeLandingPage() {
-    const dateElement = document.getElementById('walrdlo-date');
-    const modeGroup = document.querySelector('.walrdlo-modes');
-    const status = document.getElementById('walrdlo-status');
+    const $dateElement = $('#walrdlo-date');
+    const $modeGroup = $('.walrdlo-modes');
+    const $status = $('#walrdlo-status');
 
-    if (!dateElement || !modeGroup || !status) return;
+    if (!$dateElement.length || !$modeGroup.length || !$status.length) return;
 
     const today = new Date();
-    dateElement.dateTime = today.toISOString().slice(0, 10);
-    dateElement.textContent = new Intl.DateTimeFormat(config.date.locale, config.date.options).format(today);
+    $dateElement.attr('datetime', today.toISOString().slice(0, 10));
+    $dateElement.text(new Intl.DateTimeFormat(config.date.locale, config.date.options).format(today));
 
-    const modeButtons = Array.from(modeGroup.querySelectorAll('[data-mode]'));
+    const $modeButtons = $modeGroup.find('[data-mode]');
 
     function showStatus(message) {
-      status.textContent = message;
-      status.hidden = !message;
+      $status.text(message);
+      $status.prop('hidden', !message);
     }
 
     function navigateToMode(mode) {
       const route = config.routes[mode];
       if (route) {
-        window.location.assign(route);
+        $(window).attr('location', route);
         return true;
       }
       return false;
     }
 
-    modeGroup.addEventListener('click', async event => {
-      const button = event.target.closest('[data-mode]');
-      if (!button || !modeGroup.contains(button)) return;
+    $modeGroup.on('click', async event => {
+      const $button = $(event.target).closest('[data-mode]');
+      if (!$button.length || !$modeGroup.has($button[0]).length) return;
 
-      const mode = button.dataset.mode;
+      const mode = $button.attr('data-mode');
       const endpoint = config.api.endpoints[mode];
       if (!endpoint) return;
 
-      modeButtons.forEach(modeButton => {
-        modeButton.disabled = true;
+      $modeButtons.each((_, modeButton) => {
+        $(modeButton).prop('disabled', true);
       });
-      modeGroup.setAttribute('aria-busy', 'true');
+      $modeGroup.attr('aria-busy', 'true');
       showStatus(`Opening ${mode} mode...`);
 
       try {
-        const response = await fetch(`${config.api.baseUrl}${endpoint}`, {
+        const response = await $.ajax({
+          url: `${config.api.baseUrl}${endpoint}`,
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ mode })
+          contentType: 'application/json',
+          dataType: 'json',
+          headers: { Accept: 'application/json' },
+          data: JSON.stringify({ mode })
         });
 
-        if (!response.ok) {
-          throw new Error(`Mode request failed (${response.status}).`);
-        }
-
-        const result = await response.json();
+        const result = response;
         if (typeof result.message === 'string') {
           showStatus(result.message);
         } else {
@@ -87,131 +86,138 @@
         }
         console.error('WALRDLO mode request failed:', error);
       } finally {
-        modeButtons.forEach(modeButton => {
-          modeButton.disabled = false;
+        $modeButtons.each((_, modeButton) => {
+          $(modeButton).prop('disabled', false);
         });
-        modeGroup.removeAttribute('aria-busy');
+        $modeGroup.removeAttr('aria-busy');
       }
     });
   }
 
   function initializeAuthentication() {
-    const page = document.getElementById('walrdlo-page');
-    const overlay = document.getElementById('walrdlo-auth-overlay');
-    const form = document.getElementById('walrdlo-auth-form');
-    const usernameInput = document.getElementById('walrdlo-auth-username');
-    const passwordInput = document.getElementById('walrdlo-auth-password');
-    const message = document.getElementById('walrdlo-auth-message');
-    const usernameLabel = document.getElementById('walrdlo-username');
-    const pageStatus = document.getElementById('walrdlo-status');
-    const logoutButton = document.getElementById('walrdlo-logout');
-    const deleteAccountButton = document.getElementById('walrdlo-delete-account');
+    const $page = $('#walrdlo-page');
+    const $overlay = $('#walrdlo-auth-overlay');
+    const $form = $('#walrdlo-auth-form');
+    const $usernameInput = $('#walrdlo-auth-username');
+    const $passwordInput = $('#walrdlo-auth-password');
+    const $message = $('#walrdlo-auth-message');
+    const $usernameLabel = $('#walrdlo-username');
+    const $pageStatus = $('#walrdlo-status');
+    const $modeGroup = $('.walrdlo-modes');
+    const $accountFooter = $('.walrdlo-account-footer');
+    const $logoutButton = $('#walrdlo-logout');
+    const $deleteAccountButton = $('#walrdlo-delete-account');
 
-    if (!page || !overlay || !form || !usernameInput || !passwordInput || !message ||
-        !usernameLabel || !pageStatus || !logoutButton || !deleteAccountButton) return;
+    if (!$page.length || !$overlay.length || !$form.length || !$usernameInput.length || !$passwordInput.length || !$message.length ||
+        !$usernameLabel.length || !$pageStatus.length || !$modeGroup.length || !$accountFooter.length ||
+        !$logoutButton.length || !$deleteAccountButton.length) return;
 
-    const submitButton = form.querySelector('button[type="submit"]');
-    if (!submitButton) return;
+    const $submitButton = $form.find('button[type="submit"]');
+    if (!$submitButton.length) return;
 
     function showPage(user) {
-      usernameLabel.textContent = `, ${user.username}`;
-      usernameLabel.hidden = false;
-      page.inert = false;
-      page.removeAttribute('aria-hidden');
-      overlay.hidden = true;
-      pageStatus.hidden = true;
-      pageStatus.textContent = '';
+      $usernameLabel.text(`, ${user.username}`);
+      $page.prop('inert', false);
+      $page.removeAttr('aria-hidden');
+      $modeGroup.prop('inert', false).removeAttr('aria-hidden');
+      $accountFooter.prop('inert', false).removeAttr('aria-hidden');
+      $overlay.prop('hidden', true);
+      $pageStatus.prop('hidden', true);
+      $pageStatus.text('');
     }
 
     function showLogin() {
-      usernameLabel.textContent = '';
-      usernameLabel.hidden = true;
-      page.inert = true;
-      page.setAttribute('aria-hidden', 'true');
-      overlay.hidden = false;
-      usernameInput.focus();
+      $usernameLabel.text(' QUI');
+      $page.prop('inert', true);
+      $page.attr('aria-hidden', 'true');
+      $modeGroup.prop('inert', true).attr('aria-hidden', 'true');
+      $accountFooter.prop('inert', true).attr('aria-hidden', 'true');
+      $overlay.prop('hidden', false);
+      $usernameInput.trigger('focus');
     }
 
     function showMessage(text) {
-      message.textContent = text;
+      $message.text(text);
     }
 
-    window.walrdloApi.getMe()
-      .then(({ user }) => {
+    $.Deferred(dfd => {
+      window.walrdloApi.getMe().then(dfd.resolve, dfd.reject);
+    })
+      .done(({ user }) => {
         if (user) {
           showPage(user);
           return;
         }
-        usernameInput.focus();
+        showLogin();
       })
-      .catch(error => {
+      .fail(error => {
+        showLogin();
         showMessage('Unable to verify your account. Please log in.');
-        usernameInput.focus();
         console.error('WALRDLO account check failed:', error);
       });
 
-    form.addEventListener('submit', async event => {
+    $form.on('submit', async event => {
       event.preventDefault();
       showMessage('');
-      submitButton.disabled = true;
+      $submitButton.prop('disabled', true);
 
       try {
-        const { user } = await window.walrdloApi.login(usernameInput.value.trim(), passwordInput.value);
+        const { user } = await window.walrdloApi.login($.trim(String($usernameInput.val())), String($passwordInput.val()));
         showPage(user);
       } catch (error) {
         showMessage(error.message);
       } finally {
-        submitButton.disabled = false;
+        $submitButton.prop('disabled', false);
       }
     });
 
-    logoutButton.addEventListener('click', async () => {
-      logoutButton.disabled = true;
+    $logoutButton.on('click', async () => {
+      $logoutButton.prop('disabled', true);
       try {
         await window.walrdloApi.logout();
-        passwordInput.value = '';
+        $passwordInput.val('');
         showLogin();
         showMessage('');
       } catch (error) {
-        pageStatus.textContent = `Logout failed: ${error.message}`;
-        pageStatus.hidden = false;
+        $pageStatus.text(`Logout failed: ${error.message}`);
+        $pageStatus.prop('hidden', false);
         console.error('WALRDLO logout failed:', error);
       } finally {
-        logoutButton.disabled = false;
+        $logoutButton.prop('disabled', false);
       }
     });
 
-    deleteAccountButton.addEventListener('click', async () => {
-      const confirmed = window.confirm('Delete your account and all saved progress? This cannot be undone.');
+    $deleteAccountButton.on('click', async () => {
+      const confirmed = $(window)[0].confirm('Delete your account and all saved progress? This cannot be undone.');
       if (!confirmed) return;
 
-      deleteAccountButton.disabled = true;
+      $deleteAccountButton.prop('disabled', true);
       try {
         await window.walrdloApi.deleteAccount();
-        usernameInput.value = '';
-        passwordInput.value = '';
+        $usernameInput.val('');
+        $passwordInput.val('');
         showLogin();
         showMessage('Account deleted. You can create a new account now.');
       } catch (error) {
-        pageStatus.textContent = `Account deletion failed: ${error.message}`;
-        pageStatus.hidden = false;
+        $pageStatus.text(`Account deletion failed: ${error.message}`);
+        $pageStatus.prop('hidden', false);
         console.error('WALRDLO account deletion failed:', error);
       } finally {
-        deleteAccountButton.disabled = false;
+        $deleteAccountButton.prop('disabled', false);
       }
     });
   }
 
   function initializeMapWorkspace() {
-    const viewport = document.getElementById('zoomViewport');
-    const content = document.getElementById('zoomContent');
-    const image = document.getElementById('zoomImage');
-    const label = document.getElementById('zoomLabel');
-    const zoomIn = document.getElementById('zoomIn');
-    const zoomOut = document.getElementById('zoomOut');
-    const reset = document.getElementById('reset');
+    const $viewport = $('#zoomViewport');
+    const $content = $('#zoomContent');
+    const $image = $('#zoomImage');
+    const $label = $('#zoomLabel');
+    const $zoomIn = $('#zoomIn');
+    const $zoomOut = $('#zoomOut');
+    const $reset = $('#reset');
 
-    if (!viewport || !content || !image || !label || !zoomIn || !zoomOut || !reset) return;
+    if (!$viewport.length || !$content.length || !$image.length || !$label.length || !$zoomIn.length || !$zoomOut.length || !$reset.length) return;
 
     let scale = 1;
     let x = 0;
@@ -224,27 +230,31 @@
     const MAX_SCALE = 4;
 
     function render() {
-      content.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
-      label.textContent = `${Math.round(scale * 100)}%`;
+      $content.css('transform', `translate(${x}px, ${y}px) scale(${scale})`);
+      $label.text(`${Math.round(scale * 100)}%`);
     }
 
     function fitToViewport() {
-      if (!image.naturalWidth || !image.naturalHeight) return;
+      const naturalWidth = $image.prop('naturalWidth');
+      const naturalHeight = $image.prop('naturalHeight');
+      if (!naturalWidth || !naturalHeight) return;
 
-      const width = viewport.clientWidth;
-      const height = viewport.clientHeight;
+      const width = $viewport.innerWidth();
+      const height = $viewport.innerHeight();
       if (!width || !height) return;
 
-      content.style.width = `${image.naturalWidth}px`;
-      content.style.height = `${image.naturalHeight}px`;
-      scale = Math.min(width / image.naturalWidth, height / image.naturalHeight);
-      x = (width - image.naturalWidth * scale) / 2;
-      y = (height - image.naturalHeight * scale) / 2;
+      $content.css({
+        width: `${naturalWidth}px`,
+        height: `${naturalHeight}px`
+      });
+      scale = Math.min(width / naturalWidth, height / naturalHeight);
+      x = (width - naturalWidth * scale) / 2;
+      y = (height - naturalHeight * scale) / 2;
       render();
     }
 
     function zoomAt(clientX, clientY, factor) {
-      const rect = viewport.getBoundingClientRect();
+      const rect = $viewport[0].getBoundingClientRect();
       const pointX = clientX - rect.left;
       const pointY = clientY - rect.top;
       const nextScale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, scale * factor));
@@ -257,50 +267,53 @@
     }
 
     function zoomAtCenter(factor) {
-      const rect = viewport.getBoundingClientRect();
+      const rect = $viewport[0].getBoundingClientRect();
       zoomAt(rect.left + rect.width / 2, rect.top + rect.height / 2, factor);
     }
 
     function stopDragging() {
       dragging = false;
-      viewport.classList.remove('dragging');
+      $viewport.removeClass('dragging');
     }
 
-    if (image.complete) {
+    if ($image.prop('complete')) {
       fitToViewport();
     } else {
-      image.addEventListener('load', fitToViewport, { once: true });
+      $image.one('load', fitToViewport);
     }
 
-    viewport.addEventListener('wheel', event => {
+    $viewport.on('wheel', event => {
       event.preventDefault();
-      zoomAt(event.clientX, event.clientY, event.deltaY < 0 ? 1.1 : 1 / 1.1);
-    }, { passive: false });
-
-    viewport.addEventListener('pointerdown', event => {
-      if (event.button !== 0) return;
-
-      dragging = true;
-      pointerX = event.clientX;
-      pointerY = event.clientY;
-      viewport.classList.add('dragging');
-      viewport.setPointerCapture(event.pointerId);
+      const originalEvent = event.originalEvent;
+      zoomAt(originalEvent.clientX, originalEvent.clientY, originalEvent.deltaY < 0 ? 1.1 : 1 / 1.1);
     });
 
-    viewport.addEventListener('pointermove', event => {
+    $viewport.on('pointerdown', event => {
+      const originalEvent = event.originalEvent;
+      if (originalEvent.button !== 0) return;
+
+      dragging = true;
+      pointerX = originalEvent.clientX;
+      pointerY = originalEvent.clientY;
+      $viewport.addClass('dragging');
+      $viewport[0].setPointerCapture(originalEvent.pointerId);
+    });
+
+    $viewport.on('pointermove', event => {
       if (!dragging) return;
 
-      x += event.clientX - pointerX;
-      y += event.clientY - pointerY;
-      pointerX = event.clientX;
-      pointerY = event.clientY;
+      const originalEvent = event.originalEvent;
+      x += originalEvent.clientX - pointerX;
+      y += originalEvent.clientY - pointerY;
+      pointerX = originalEvent.clientX;
+      pointerY = originalEvent.clientY;
       render();
     });
 
-    viewport.addEventListener('pointerup', stopDragging);
-    viewport.addEventListener('pointercancel', stopDragging);
+    $viewport.on('pointerup', stopDragging);
+    $viewport.on('pointercancel', stopDragging);
 
-    viewport.addEventListener('keydown', event => {
+    $viewport.on('keydown', event => {
       const panDistance = 40;
       switch (event.key) {
         case 'ArrowLeft':
@@ -333,13 +346,15 @@
       render();
     });
 
-    zoomIn.addEventListener('click', () => zoomAtCenter(1.2));
-    zoomOut.addEventListener('click', () => zoomAtCenter(1 / 1.2));
-    reset.addEventListener('click', fitToViewport);
-    window.addEventListener('resize', fitToViewport);
+    $zoomIn.on('click', () => zoomAtCenter(1.2));
+    $zoomOut.on('click', () => zoomAtCenter(1 / 1.2));
+    $reset.on('click', fitToViewport);
+    $(window).on('resize', fitToViewport);
   }
 
-  initializeLandingPage();
-  initializeAuthentication();
-  initializeMapWorkspace();
+  $(() => {
+    initializeLandingPage();
+    initializeAuthentication();
+    initializeMapWorkspace();
+  });
 })();

@@ -7,19 +7,20 @@
   <meta name="theme-color" content="#C7DDFC">
   <title>WALRDLO — Word Puzzle</title>
   <link rel="stylesheet" href="../css/styles.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
   <script src="../js/api.js" defer></script>
   <script src="../js/script.js" defer></script>
 </head>
 
 <body class="walrdlo-body">
-  <main class="walrdlo-shell" id="walrdlo-page" inert aria-hidden="true">
+  <main class="walrdlo-shell" id="walrdlo-page">
     <section class="walrdlo-home" aria-labelledby="walrdlo-title">
       <div class="walrdlo-logo-frame">
         <img class="walrdlo-logo" src="../img/logo.svg" alt="WALRDLO character">
       </div>
       <h1 class="walrdlo-title" id="walrdlo-title">WALRDLO</h1>
 
-      <div class="walrdlo-modes" role="group" aria-label="Choose a game mode">
+      <div class="walrdlo-modes" role="group" aria-label="Choose a game mode" inert aria-hidden="true">
         <a class="walrdlo-mode walrdlo-mode--daily" href="./game.html?mode=daily">
           Daily
         </a>
@@ -33,18 +34,18 @@
       <p class="walrdlo-tagline">
         <time class="walrdlo-date" id="walrdlo-date"></time>
       </p>
-      <p class="walrdlo-tagline">
-        Have Fun<span id="walrdlo-username" hidden></span>
+      <p class="walrdlo-tagline walrdlo-greeting">
+        Have Fun<span id="walrdlo-username"></span>
       </p>
       <p class="walrdlo-status" id="walrdlo-status" role="status" aria-live="polite" hidden></p>
     </section>
-    <footer class="walrdlo-account-footer" aria-label="Account actions">
+    <footer class="walrdlo-account-footer" aria-label="Account actions" inert aria-hidden="true">
       <button class="walrdlo-account-action" id="walrdlo-logout" type="button">Logout</button>
       <button class="walrdlo-account-action" id="walrdlo-delete-account" type="button">Delete account</button>
     </footer>
   </main>
 
-  <div class="walrdlo-auth-overlay" id="walrdlo-auth-overlay">
+  <div class="walrdlo-auth-overlay" id="walrdlo-auth-overlay" hidden>
     <section class="walrdlo-auth-widget" role="dialog" aria-modal="true" aria-labelledby="walrdlo-auth-title">
       <img class="walrdlo-auth-logo" src="../img/logo.svg" alt="WALRDLO logo">
       <h2 class="walrdlo-auth-title" id="walrdlo-auth-title">Welcome to WALRDLO</h2>
@@ -52,7 +53,8 @@
         <label for="walrdlo-auth-username">Username</label>
         <input id="walrdlo-auth-username" name="username" type="text" autocomplete="username" required>
         <label for="walrdlo-auth-password">Password (at least 6 characters)</label>
-        <input id="walrdlo-auth-password" name="password" type="password" autocomplete="current-password" minlength="6" required>
+        <input id="walrdlo-auth-password" name="password" type="password" autocomplete="current-password" minlength="6"
+          required>
         <p class="walrdlo-auth-hint">New accounts are created automatically.</p>
         <p class="walrdlo-auth-message" id="walrdlo-auth-message" role="alert" aria-live="polite"></p>
         <button class="walrdlo-auth-submit" type="submit">Continue</button>

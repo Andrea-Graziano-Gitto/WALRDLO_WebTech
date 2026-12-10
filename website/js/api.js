@@ -67,6 +67,9 @@
     },
     deleteAccount() {
       return request('/api/auth/account', { method: 'DELETE' });
+    },
+    useHelp() {
+      return request('/api/profile/help', { method: 'POST' });
     }
   };
 })();

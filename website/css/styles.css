@@ -311,10 +311,14 @@ footer {
 }
 
 .walrdlo-date {
+    display: inline-block;
+    height: 1.2em;
     color: var(--walrdlo-navy);
     font-size: 0.85rem;
     font-weight: 400;
     letter-spacing: 0.02em;
+    line-height: 1.2;
+    vertical-align: top;
 }
 
 .walrdlo-tagline {
@@ -323,6 +327,15 @@ footer {
     font-size: 0.85rem;
     font-weight: 400;
     letter-spacing: 0.02em;
+    line-height: 1.2;
+}
+
+.walrdlo-greeting {
+    max-width: 100%;
+    overflow: hidden;
+    line-height: 1.2;
+    text-overflow: clip;
+    white-space: nowrap;
 }
 
 .walrdlo-modes + .walrdlo-tagline {

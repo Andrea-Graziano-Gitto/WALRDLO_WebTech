@@ -16,26 +16,34 @@
     }
   };
 
-  const game = document.getElementById('walrdlo-game');
-  if (!game) return;
+  const $game = $('#walrdlo-game');
+  if (!$game.length) return;
 
-  const viewport = document.getElementById('walrdlo-game-viewport');
-  const content = document.getElementById('walrdlo-game-content');
-  const image = document.getElementById('walrdlo-game-map');
-  const startButton = document.getElementById('walrdlo-game-start');
-  const startLabel = startButton && startButton.querySelector('span');
-  const timer = document.getElementById('walrdlo-game-timer');
-  const seedLabel = document.getElementById('walrdlo-game-seed');
-  const sceneTitle = document.getElementById('walrdlo-game-title');
-  const sceneName = document.getElementById('walrdlo-scene-name');
-  const status = document.getElementById('walrdlo-game-status');
-  const logoImage = document.querySelector('.walrdlo-game-brand img');
-  const winWidget = document.getElementById('walrdlo-win-widget');
-  const winTime = document.getElementById('walrdlo-win-time');
-  const winNext = document.getElementById('walrdlo-win-next');
-  const negativeFeedback = document.getElementById('walrdlo-negative-feedback');
+  const $viewport = $('#walrdlo-game-viewport');
+  const $content = $('#walrdlo-game-content');
+  const $image = $('#walrdlo-game-map');
+  const $startButton = $('#walrdlo-game-start');
+  const $startLabel = $startButton.find('span').first();
+  const $timer = $('#walrdlo-game-timer');
+  const $seedLabel = $('#walrdlo-game-seed');
+  const $sceneTitle = $('#walrdlo-game-title');
+  const $sceneName = $('#walrdlo-scene-name');
+  const $status = $('#walrdlo-game-status');
+  const $logoImage = $('.walrdlo-game-brand img').first();
+  const $winWidget = $('#walrdlo-win-widget');
+  const $winTime = $('#walrdlo-win-time');
+  const $winNext = $('#walrdlo-win-next');
+  const $negativeFeedback = $('#walrdlo-negative-feedback');
 
-  if (!viewport || !content || !image || !startButton || !startLabel || !timer || !seedLabel || !sceneTitle || !status) return;
+  if (!$viewport.length || !$content.length || !$image.length || !$startButton.length || !$startLabel.length || !$timer.length || !$seedLabel.length || !$sceneTitle.length || !$status.length) return;
+
+  const game = $game[0];
+  const viewport = $viewport[0];
+  const content = $content[0];
+  const image = $image[0];
+  const startButton = $startButton[0];
+  const timer = $timer[0];
+  const winTime = $winTime[0];
 
   const urlParams = new URLSearchParams(window.location.search);
   const levelParam = urlParams.get('level');
@@ -60,36 +68,36 @@
   const DRAG_THRESHOLD_PX = 5;
 
   function updateSceneName() {
-    if (!sceneName) return;
+    if (!$sceneName.length) return;
     const name = levelParam
       ? `Level ${levelParam}`
       : mode === 'infinite' || mode === 'endless'
         ? 'Endless'
         : 'Daily';
-    sceneName.textContent = name;
-    if (!levelParam) sceneTitle.textContent = `WALRDLO ${name} game`;
+    $sceneName.text(name);
+    if (!levelParam) $sceneTitle.text(`WALRDLO ${name} game`);
   }
 
   updateSceneName();
 
-  document.querySelectorAll('.walrdlo-game-brand, .walrdlo-game-action--home').forEach(link => {
-    link.href = config.routes.home;
+  $('.walrdlo-game-brand, .walrdlo-game-action--home').each(function () {
+    $(this).attr('href', config.routes.home);
   });
-  if (logoImage) logoImage.src = config.assets.logo;
+  if ($logoImage.length) $logoImage.attr('src', config.assets.logo);
   if (levelParam) {
-    sceneTitle.textContent = `WALRDLO Level ${levelParam}`;
+    $sceneTitle.text(`WALRDLO Level ${levelParam}`);
     document.title = `WALRDLO — Level ${levelParam}`;
   }
 
   function showStatus(message) {
-    status.textContent = message;
+    $status.text(message);
   }
 
   function setLoading() {
-    game.dataset.state = 'loading';
-    startButton.disabled = true;
-    startLabel.textContent = 'Level loading';
-    seedLabel.textContent = '';
+    $game.attr('data-state', 'loading');
+    $startButton.prop('disabled', true);
+    $startLabel.text('Level loading');
+    $seedLabel.text('');
     sceneReady = false;
     imageReady = false;
     sceneSeed = '';
@@ -100,15 +108,15 @@
     const hasTarget = peopleColliders.some(person => person.event === 'positive');
     if (!sceneReady || !imageReady || !hasTarget || !sceneSeed) return;
 
-    game.dataset.state = 'ready';
-    startButton.disabled = false;
-    startLabel.textContent = 'Tap to start the time';
-    seedLabel.textContent = `Seed : ${sceneSeed}`;
+    $game.attr('data-state', 'ready');
+    $startButton.prop('disabled', false);
+    $startLabel.text('Tap to start the time');
+    $seedLabel.text(`Seed : ${sceneSeed}`);
     showStatus(readyMessage);
   }
 
   function renderMap() {
-    content.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+    $content.css('transform', `translate(${x}px, ${y}px) scale(${scale})`);
   }
 
   function fitMap() {
@@ -116,8 +124,10 @@
 
     const width = viewport.clientWidth;
     const height = viewport.clientHeight;
-    content.style.width = `${image.naturalWidth}px`;
-    content.style.height = `${image.naturalHeight}px`;
+    $content.css({
+      width: `${image.naturalWidth}px`,
+      height: `${image.naturalHeight}px`
+    });
     scale = Math.min(width / image.naturalWidth, height / image.naturalHeight);
     x = (width - image.naturalWidth * scale) / 2;
     y = (height - image.naturalHeight * scale) / 2;
@@ -151,23 +161,21 @@
 
   function updateTimer() {
     const elapsed = Math.floor((Date.now() - startedAt) / 1000);
-    timer.textContent = formatElapsed(elapsed);
+    $timer.text(formatElapsed(elapsed));
     timer.dateTime = `PT${elapsed}S`;
   }
 
   async function notifyBackendStarted() {
     try {
-      const response = await fetch(`${config.api.baseUrl}${config.api.startEndpoint}`, {
+      const response = await $.ajax({
+        url: `${config.api.baseUrl}${config.api.startEndpoint}`,
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ mode, seed: seedLabel.textContent.replace(/^Seed : /, '') })
+        contentType: 'application/json',
+        headers: { Accept: 'application/json' },
+        data: JSON.stringify({ mode, seed: $seedLabel.text().replace(/^Seed : /, '') })
       });
 
-      if (!response.ok) {
-        throw new Error(`Start notification failed (${response.status}).`);
-      }
-
-      await response.json();
+      return response;
     } catch (error) {
       showStatus('Game started locally; server notification is unavailable.');
       console.error('WALRDLO game start notification failed:', error);
@@ -177,8 +185,8 @@
   function startGame() {
     if (game.dataset.state !== 'ready' || startButton.disabled) return;
 
-    game.dataset.state = 'active';
-    startButton.hidden = true;
+    $game.attr('data-state', 'active');
+    $startButton.prop('hidden', true);
     startedAt = Date.now();
     updateTimer();
     timerIntervalId = window.setInterval(updateTimer, 1000);
@@ -188,36 +196,36 @@
 
   function winGame() {
     if (game.dataset.state === 'won') return;
-    game.dataset.state = 'won';
+    $game.attr('data-state', 'won');
     dragging = false;
-    viewport.classList.remove('is-panning', 'is-person-hover', 'is-negative-hit');
+    $viewport.removeClass('is-panning is-person-hover is-negative-hit');
     if (timerIntervalId !== null) {
       window.clearInterval(timerIntervalId);
       timerIntervalId = null;
     }
     updateTimer();
-    if (winTime) {
-      winTime.textContent = timer.textContent;
+    if ($winTime.length) {
+      $winTime.text($timer.text());
       winTime.dateTime = timer.dateTime;
     }
-    if (winNext && (mode === 'infinite' || mode === 'endless')) {
-      winNext.textContent = 'Next Level';
-      winNext.href = './game.html?mode=infinite';
-    } else if (winNext && mode === 'daily') {
-      winNext.textContent = 'Leaderboard';
-      winNext.href = './leaderboard.html';
-    } else if (winNext && mode === 'story' && levelParam) {
+    if ($winNext.length && (mode === 'infinite' || mode === 'endless')) {
+      $winNext.text('Next Level');
+      $winNext.attr('href', './game.html?mode=infinite');
+    } else if ($winNext.length && mode === 'daily') {
+      $winNext.text('Leaderboard');
+      $winNext.attr('href', './leaderboard.html');
+    } else if ($winNext.length && mode === 'story' && levelParam) {
       const currentLevel = Number(levelParam);
       if (Number.isFinite(currentLevel) && currentLevel < 10) {
-        winNext.textContent = 'Next Level';
-        winNext.href = `./game.html?level=${currentLevel + 1}`;
+        $winNext.text('Next Level');
+        $winNext.attr('href', `./game.html?level=${currentLevel + 1}`);
       } else {
-        winNext.textContent = 'Level Selector';
-        winNext.href = './level-selector.html';
+        $winNext.text('Level Selector');
+        $winNext.attr('href', './level-selector.html');
       }
     }
-    if (winWidget) {
-      winWidget.hidden = false;
+    if ($winWidget.length) {
+      $winWidget.prop('hidden', false);
     }
     showStatus('Found g1! You win.');
 
@@ -226,26 +234,34 @@
       const payload = {
         mode,
         elapsed_seconds: elapsedSeconds,
-        seed: seedLabel.textContent.replace(/^Seed : /, '')
+        seed: $seedLabel.text().replace(/^Seed : /, '')
       };
       if (mode === 'story' && levelParam) {
         payload.level_id = Number(levelParam);
       }
-      window.walrdloApi.completeGame(payload).catch(error => {
-        if (error.status !== 401) {
-          console.error('WALRDLO completion sync failed:', error);
-        }
-      });
+      window.walrdloApi.completeGame(payload)
+        .then(result => {
+          if (!result || !Number.isSafeInteger(result.total_coins) || result.total_coins < 0) {
+            throw new Error('The game completion response contained an invalid coin balance.');
+          }
+          const balanceElement = document.getElementById('walrdlo-wallet-balance');
+          if (balanceElement) balanceElement.textContent = String(result.total_coins);
+        })
+        .catch(error => {
+          if (error.status !== 401) {
+            console.error('WALRDLO completion sync failed:', error);
+          }
+        });
     }
   }
 
   function triggerNegativeFeedback() {
-    viewport.classList.add('is-negative-hit');
+    $viewport.addClass('is-negative-hit');
     if (negativeFeedbackTimeoutId !== null) {
       window.clearTimeout(negativeFeedbackTimeoutId);
     }
     negativeFeedbackTimeoutId = window.setTimeout(() => {
-      viewport.classList.remove('is-negative-hit');
+      $viewport.removeClass('is-negative-hit');
       negativeFeedbackTimeoutId = null;
     }, 450);
   }
@@ -303,7 +319,7 @@
     if (typeof data.mode === 'string' && data.mode) mode = data.mode;
     updateSceneName();
     if (typeof data.title === 'string' && data.title) {
-      sceneTitle.textContent = data.title;
+      $sceneTitle.text(data.title);
       document.title = `${data.title} | WALRDLO`;
     }
     readyMessage = '';
@@ -311,7 +327,7 @@
     peopleColliders = colliders;
     sceneReady = true;
     imageReady = false;
-    image.src = imageUrl;
+    $image.attr('src', imageUrl);
   }
 
   async function loadLocalSceneData() {
@@ -323,12 +339,13 @@
       : config.assets.placeholderImage;
 
     try {
-      const response = await fetch(peopleUrl, { headers: { Accept: 'application/json' } });
-      if (!response.ok) {
-        throw new Error(`Local scene request failed (${response.status}).`);
-      }
+      const data = await $.ajax({
+        url: peopleUrl,
+        method: 'GET',
+        dataType: 'json',
+        headers: { Accept: 'application/json' }
+      });
 
-      const data = await response.json();
       const seed = typeof data.seed === 'string' || typeof data.seed === 'number'
         ? String(data.seed)
         : '';
@@ -342,7 +359,7 @@
       peopleColliders = colliders;
       sceneReady = true;
       imageReady = false;
-      image.src = imageUrl;
+      $image.attr('src', imageUrl);
     } catch (error) {
       console.error(`WALRDLO local scene data failed (${peopleUrl}):`, error);
       showStatus('Unable to load the level.');
@@ -354,13 +371,13 @@
       const params = new URLSearchParams({ mode });
       if (levelParam) params.set('level', levelParam);
       const url = `${config.api.baseUrl}${config.api.sceneEndpoint}?${params.toString()}`;
-      const response = await fetch(url, { headers: { Accept: 'application/json' } });
+      const data = await $.ajax({
+        url,
+        method: 'GET',
+        dataType: 'json',
+        headers: { Accept: 'application/json' }
+      });
 
-      if (!response.ok) {
-        throw new Error(`Scene request failed (${response.status}).`);
-      }
-
-      const data = await response.json();
       if (!data || typeof data !== 'object') {
         throw new Error('Scene response must be a JSON object.');
       }
@@ -375,17 +392,17 @@
     }
   }
 
-  image.addEventListener('load', () => {
+  $image.on('load', () => {
     imageReady = true;
     fitMap();
     updateReadiness();
   });
-  image.addEventListener('error', () => {
+  $image.on('error', () => {
     setLoading();
     showStatus('Unable to load the level image.');
   });
 
-  startButton.addEventListener('click', startGame);
+  $startButton.on('click', startGame);
 
   viewport.addEventListener('wheel', event => {
     if (game.dataset.state !== 'active') return;
@@ -393,7 +410,8 @@
     zoomAt(event.clientX, event.clientY, event.deltaY < 0 ? 1.1 : 1 / 1.1);
   }, { passive: false });
 
-  viewport.addEventListener('pointerdown', event => {
+  $viewport.on('pointerdown', e => {
+    const event = e.originalEvent;
     if (game.dataset.state !== 'active' || event.button !== 0) return;
 
     dragging = true;
@@ -402,16 +420,17 @@
     pointerDownY = event.clientY;
     pointerX = event.clientX;
     pointerY = event.clientY;
-    viewport.classList.add('is-panning');
+    $viewport.addClass('is-panning');
     viewport.setPointerCapture(event.pointerId);
   });
 
-  viewport.addEventListener('pointermove', event => {
+  $viewport.on('pointermove', e => {
+    const event = e.originalEvent;
     if (game.dataset.state !== 'active') return;
 
     if (!dragging) {
       const hit = hitTestPerson(event.clientX, event.clientY);
-      viewport.classList.toggle('is-person-hover', Boolean(hit));
+      $viewport.toggleClass('is-person-hover', Boolean(hit));
       return;
     }
 
@@ -426,11 +445,12 @@
     renderMap();
   });
 
-  function stopDragging(event) {
+  function stopDragging(e) {
+    const event = e && e.originalEvent ? e.originalEvent : e;
     if (!dragging) return;
     const wasClick = !pointerMoved && event && event.type === 'pointerup' && game.dataset.state === 'active';
     dragging = false;
-    viewport.classList.remove('is-panning');
+    $viewport.removeClass('is-panning');
 
     if (wasClick) {
       const hit = hitTestPerson(event.clientX, event.clientY);
@@ -444,10 +464,10 @@
     }
   }
 
-  viewport.addEventListener('pointerup', stopDragging);
-  viewport.addEventListener('pointercancel', stopDragging);
+  $viewport.on('pointerup', stopDragging);
+  $viewport.on('pointercancel', stopDragging);
 
-  viewport.addEventListener('keydown', event => {
+  $viewport.on('keydown', event => {
     if (game.dataset.state !== 'active') return;
 
     const panDistance = 40;
@@ -482,7 +502,7 @@
     renderMap();
   });
 
-  window.addEventListener('resize', fitMap);
+  $(window).on('resize', fitMap);
   setLoading();
   void loadSceneData();
 })();

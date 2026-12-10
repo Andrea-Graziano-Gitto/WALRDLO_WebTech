@@ -1,14 +1,19 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#C7DDFC">
   <title>WALRDLO — Daily</title>
   <link rel="stylesheet" href="../css/game.css">
+  <link rel="stylesheet" href="../css/wallet.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
   <script src="../js/api.js" defer></script>
+  <script src="../js/wallet.js" defer></script>
   <script src="../js/game.js" defer></script>
 </head>
+
 <body class="walrdlo-game-body">
   <div class="walrdlo-game" id="walrdlo-game" data-state="loading">
     <header class="walrdlo-game-topbar">
@@ -20,48 +25,55 @@
       </div>
 
       <nav class="walrdlo-game-actions" aria-label="Game actions">
-        <!-- Add inline Heroicons SVGs when these placeholder actions are defined. -->
-        <button class="walrdlo-game-action" type="button" aria-label="Reserved action one" disabled></button>
-        <button class="walrdlo-game-action" type="button" aria-label="Reserved action two" disabled></button>
-        <button class="walrdlo-game-action" type="button" aria-label="Reserved action three" disabled></button>
+        <div class="walrdlo-wallet" role="status" aria-live="polite">
+          <svg class="walrdlo-wallet__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" fill="currentColor"></circle>
+            <circle cx="12" cy="12" r="5.5" fill="none" stroke="var(--walrdlo-game-light)" stroke-width="1.5"></circle>
+          </svg>
+          <span class="walrdlo-wallet__balance" id="walrdlo-wallet-balance">…</span>
+          <span>coins</span>
+        </div>
+        <button class="walrdlo-help-button" id="walrdlo-help-button" type="button" aria-label="Use help for 20 coins" disabled>
+          <svg class="walrdlo-help-button__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.8" fill="none" stroke="currentColor" stroke-width="2"></circle>
+            <path d="m16 16 5 5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+          </svg>
+          <span class="walrdlo-help-button__label">Help</span>
+        </button>
         <a class="walrdlo-game-action walrdlo-game-action--home" href="./index.html" aria-label="Return home">
+          <svg class="walrdlo-game-action__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+          </svg>
           Home
         </a>
       </nav>
     </header>
+    <p class="walrdlo-wallet-status" id="walrdlo-wallet-status" role="status" aria-live="polite" hidden></p>
 
     <main class="walrdlo-game-stage">
       <h1 class="walrdlo-game-visually-hidden" id="walrdlo-game-title">WALRDLO Daily game</h1>
       <p class="walrdlo-game-visually-hidden" id="walrdlo-game-help">
         Use the wheel to zoom, drag or arrow keys to pan, and plus or minus to zoom.
       </p>
-      <section
-        class="walrdlo-game-viewport"
-        id="walrdlo-game-viewport"
-        tabindex="0"
-        aria-labelledby="walrdlo-game-title"
-        aria-describedby="walrdlo-game-help"
-      >
+      <section class="walrdlo-game-viewport" id="walrdlo-game-viewport" tabindex="0"
+        aria-labelledby="walrdlo-game-title" aria-describedby="walrdlo-game-help">
         <div class="walrdlo-game-content" id="walrdlo-game-content">
-          <img
-            class="walrdlo-game-map"
-            id="walrdlo-game-map"
-            alt="Isometric city map"
-            draggable="false"
-          >
+          <img class="walrdlo-game-map" id="walrdlo-game-map" alt="Isometric city map" draggable="false">
         </div>
         <button class="walrdlo-game-start" id="walrdlo-game-start" type="button" disabled>
           <span>Level loading</span>
         </button>
 
-        <div class="walrdlo-win-widget" id="walrdlo-win-widget" role="dialog" aria-modal="true" aria-labelledby="walrdlo-win-title" hidden>
+        <div class="walrdlo-win-widget" id="walrdlo-win-widget" role="dialog" aria-modal="true"
+          aria-labelledby="walrdlo-win-title" hidden>
           <img class="walrdlo-win-logo" src="../img/logo.svg" alt="WALRDLO logo">
           <div class="walrdlo-win-text">
             <h2 class="walrdlo-win-title" id="walrdlo-win-title">Found it</h2>
             <time class="walrdlo-win-time" id="walrdlo-win-time">00:00:00</time>
           </div>
           <div class="walrdlo-win-actions">
-            <a class="walrdlo-win-btn walrdlo-win-btn--next" id="walrdlo-win-next" href="./level-selector.html">Next Level</a>
+            <a class="walrdlo-win-btn walrdlo-win-btn--next" id="walrdlo-win-next" href="./level-selector.html">Next
+              Level</a>
             <a class="walrdlo-win-btn walrdlo-win-btn--home" href="./index.html">Home</a>
           </div>
         </div>
@@ -78,4 +90,5 @@
     <p class="walrdlo-game-visually-hidden" id="walrdlo-game-status" role="status" aria-live="polite"></p>
   </div>
 </body>
+
 </html>
