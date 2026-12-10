@@ -1,0 +1,172 @@
+.walrdlo-home-topbar {
+  position: fixed;
+  z-index: 2;
+  top: 1rem;
+  right: clamp(1rem, 3vw, 2rem);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.walrdlo-wallet {
+  display: inline-flex;
+  height: var(--walrdlo-game-action-size, 2.6rem);
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.8rem;
+  color: var(--walrdlo-game-navy, var(--walrdlo-navy));
+  background: var(--walrdlo-game-light, var(--walrdlo-surface));
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  font: 700 0.95rem/1 system-ui, sans-serif;
+  white-space: nowrap;
+}
+
+.walrdlo-wallet__icon {
+  display: block;
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: 0 0 auto;
+}
+
+.walrdlo-wallet__balance {
+  min-width: 1ch;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.walrdlo-help-button {
+  display: inline-flex;
+  height: var(--walrdlo-game-action-size, 2.6rem);
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.9rem;
+  color: var(--walrdlo-game-navy, var(--walrdlo-navy));
+  background: var(--walrdlo-game-light, var(--walrdlo-surface));
+  border: 1.5px solid var(--walrdlo-game-navy, var(--walrdlo-navy));
+  border-radius: 999px;
+  cursor: pointer;
+  font: 700 0.9rem/1 system-ui, sans-serif;
+  transition: background-color 140ms ease, transform 140ms ease;
+}
+
+.walrdlo-help-button[hidden] {
+  display: none;
+}
+
+.walrdlo-help-button:hover:not(:disabled) {
+  background: var(--walrdlo-game-background, var(--walrdlo-background));
+}
+
+.walrdlo-help-button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.walrdlo-help-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.walrdlo-help-button.is-locked {
+  pointer-events: none;
+}
+
+.walrdlo-help-button:focus-visible {
+  outline: 3px solid var(--walrdlo-game-light, var(--walrdlo-surface));
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px var(--walrdlo-game-navy, var(--walrdlo-navy));
+}
+
+.walrdlo-help-button__icon {
+  display: block;
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: 0 0 auto;
+}
+
+.walrdlo-wallet-status {
+  position: fixed;
+  z-index: 10;
+  top: 4.4rem;
+  right: clamp(1rem, 3vw, 2rem);
+  max-width: min(24rem, calc(100vw - 2rem));
+  margin: 0;
+  padding: 0.65rem 0.9rem;
+  color: var(--walrdlo-game-navy, var(--walrdlo-navy));
+  background: var(--walrdlo-game-light, #fff);
+  border: 1px solid currentColor;
+  border-radius: 0.75rem;
+  box-shadow: 0 5px 18px rgb(37 41 136 / 16%);
+  font: 600 0.85rem/1.35 system-ui, sans-serif;
+}
+
+.walrdlo-wallet-status[hidden] {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  .walrdlo-home-topbar {
+    top: 0.75rem;
+    right: 0.75rem;
+  }
+
+  .walrdlo-wallet {
+    padding-inline: 0.65rem;
+  }
+
+  .walrdlo-help-button {
+    padding-inline: 0.7rem;
+  }
+
+  .walrdlo-wallet-status {
+    top: 4rem;
+    right: 0.75rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .walrdlo-game-topbar {
+    padding-inline: 0.75rem;
+  }
+
+  .walrdlo-game-brand-group {
+    gap: 0.35rem;
+  }
+
+  .walrdlo-game-scene-name {
+    font-size: clamp(0.85rem, 3.2vw, 1.05rem);
+  }
+
+  .walrdlo-game-actions {
+    gap: 0.3rem;
+  }
+
+  .walrdlo-game-actions .walrdlo-wallet,
+  .walrdlo-game-actions .walrdlo-help-button {
+    gap: 0.3rem;
+    padding-inline: 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  .walrdlo-game-actions .walrdlo-wallet__icon {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .walrdlo-game-topbar {
+    padding-inline: 0.5rem;
+  }
+
+  .walrdlo-game-scene-name {
+    display: none;
+  }
+
+  .walrdlo-game-actions .walrdlo-wallet > span:last-child,
+  .walrdlo-game-actions .walrdlo-help-button__label {
+    display: none;
+  }
+}

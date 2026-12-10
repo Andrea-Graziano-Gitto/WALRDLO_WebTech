@@ -1,22 +1,28 @@
-*
+# Python bytecode and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
 
-!.gitignore
+# Flask runtime data
+/instance/
 
-!python/
-!python/*.py
+# Default map-generator output
+/landscape_iso.png
+/landscape_iso_people.json
 
-!assets/
-!assets/houses/
-!assets/people/
-!assets/urbanObject/
-!assets/houses/*.png
-!assets/people/*.png
-!assets/urbanObject/*.png
+# Local environment and test/tool caches
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.mypy_cache/
 
-!website/
-!website/html/
-!website/css/
-!website/js/
-!website/html/**
-!website/css/**
-!website/js/**
+# OS-generated files
+.DS_Store
+Thumbs.db
+
+# Project proposal
+/Project proposal lab of web technologies - Walrdlo - Andrea Graziano Gitto.pdf
+/website/html/canvas zoom sample.html
+/test/

@@ -728,6 +728,7 @@ def generate_iso(
 
     tree_variants = {}
     person_variants = {}
+    person_coordinates = []
     for item in ordered_paint_items:
         if item["kind"] == "house":
             house = item["value"]
@@ -809,7 +810,40 @@ def generate_iso(
             paste_x = round(ground_x + jitter_x - anchor_x)
             img.paste(person_image, (paste_x, paste_y), person_image)
 
+            visible_bbox = person_image.getchannel("A").getbbox()
+            if visible_bbox is None:
+                raise ValueError(
+                    f"Person sprite {asset_name!r} is fully transparent"
+                )
+            left = min(img.width, max(0, paste_x + visible_bbox[0]))
+            top = min(img.height, max(0, paste_y + visible_bbox[1]))
+            right = max(0, min(img.width, paste_x + visible_bbox[2]))
+            bottom = max(0, min(img.height, paste_y + visible_bbox[3]))
+            person_coordinates.append(
+                {
+                    "id": f"person-{r}-{c}",
+                    "character": asset_name,
+                    "event": "positive" if asset_name == "g1" else "negative",
+                    "grid": {"row": r, "column": c},
+                    "anchor": {
+                        "x": paste_x + anchor_x,
+                        "y": paste_y + person_sprite["anchor_y"],
+                    },
+                    "bounds": {
+                        "x": left,
+                        "y": top,
+                        "width": max(0, right - left),
+                        "height": max(0, bottom - top),
+                    },
+                }
+            )
+
     img.save(output_path)
+    return {
+        "width": img.width,
+        "height": img.height,
+        "people": person_coordinates,
+    }
 
 
 if __name__ == "__main__":

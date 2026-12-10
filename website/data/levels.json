@@ -1,0 +1,104 @@
+﻿{
+    "levels":  [
+                   {
+                       "id":  1,
+                       "number":  1,
+                       "name":  "Quiet Harbor",
+                       "size":  "Size 15x15",
+                       "crowd":  "Crowd Low",
+                       "reward":  "+5 coins",
+                       "status":  "completed",
+                       "image":  "../../assets/levels/1_x0.2.png"
+                   },
+                   {
+                       "id":  2,
+                       "number":  2,
+                       "name":  "Sunny Square",
+                       "size":  "Size 15x15",
+                       "crowd":  "Crowd Low",
+                       "reward":  "+5 coins",
+                       "status":  "completed",
+                       "image":  "../../assets/levels/2_x0.2.png"
+                   },
+                   {
+                       "id":  3,
+                       "number":  3,
+                       "name":  "Market Street",
+                       "size":  "Size 15x15",
+                       "crowd":  "Crowd Medium",
+                       "reward":  "+5 coins",
+                       "status":  "completed",
+                       "image":  "../../assets/levels/3_x0.2.png"
+                   },
+                   {
+                       "id":  4,
+                       "number":  4,
+                       "name":  "Old Station",
+                       "size":  "Size 15x15",
+                       "crowd":  "Crowd High",
+                       "reward":  "+5 coins",
+                       "status":  "completed",
+                       "image":  "../../assets/levels/4_x0.2.png"
+                   },
+                   {
+                       "id":  5,
+                       "number":  5,
+                       "name":  "Canal District",
+                       "size":  "Size 15x15",
+                       "crowd":  "Crowd High",
+                       "reward":  "+5 coins",
+                       "status":  "completed",
+                       "image":  "../../assets/levels/5_x0.2.png"
+                   },
+                   {
+                       "id":  6,
+                       "number":  6,
+                       "name":  "Central Park",
+                       "size":  "Size 20x20",
+                       "crowd":  "Crowd High",
+                       "reward":  "+10 coins",
+                       "status":  "completed",
+                       "image":  "../../assets/levels/6_x0.2.png"
+                   },
+                   {
+                       "id":  7,
+                       "number":  7,
+                       "name":  "Friendly City",
+                       "size":  "Size 25x25",
+                       "crowd":  "Crowd High",
+                       "reward":  "+10 coins",
+                       "status":  "completed",
+                       "image":  "../../assets/levels/7_x0.2.png"
+                   },
+                   {
+                       "id":  8,
+                       "number":  8,
+                       "name":  "Neon Crossing",
+                       "size":  "Size 25x25",
+                       "crowd":  "Crowd High",
+                       "reward":  "+10 coins",
+                       "status":  "completed",
+                       "image":  "../../assets/levels/8_x0.2.png"
+                   },
+                   {
+                       "id":  9,
+                       "number":  9,
+                       "name":  "Grand Terminal",
+                       "size":  "Size 30x30",
+                       "crowd":  "Crowd High",
+                       "reward":  "+10 coins",
+                       "status":  "completed",
+                       "image":  "../../assets/levels/9_x0.2.png"
+                   },
+                   {
+                       "id":  10,
+                       "number":  10,
+                       "name":  "Grand Terminal",
+                       "size":  "Size 35x35",
+                       "crowd":  "Crowd High",
+                       "reward":  "+10 coins",
+                       "status":  "completed",
+                       "image":  "../../assets/levels/10_x0.2.png"
+                   }
+               ]
+}

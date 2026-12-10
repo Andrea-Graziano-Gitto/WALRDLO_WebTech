@@ -1,0 +1,495 @@
+/* WALRDLO game-scene sizing and palette controls. */
+:root {
+  --walrdlo-game-background: #c7ddfc;
+  --walrdlo-game-navy: #252988;
+  --walrdlo-game-navy-hover: #1e237a;
+  --walrdlo-game-light: #f6f9ff;
+  --walrdlo-game-divider: #252988;
+  --walrdlo-game-overlay: rgb(37 41 136 / 97%);
+  --walrdlo-game-topbar-height: clamp(5rem, 11vh, 7rem);
+  --walrdlo-game-bottombar-height: clamp(8rem, 22vh, 14rem);
+  --walrdlo-game-logo-height: 100%;
+  --walrdlo-game-action-size: clamp(2.4rem, 4vw, 3.6rem);
+  --walrdlo-game-action-gap: clamp(0.75rem, 2vw, 1.9rem);
+  --walrdlo-game-timer-size: clamp(2.5rem, 5.5vw, 4.25rem);
+  --walrdlo-game-centiseconds-ratio: 40%;
+  --walrdlo-game-centiseconds-min-size: 0.55rem;
+  --walrdlo-game-seed-size: 1rem;
+}
+
+.walrdlo-game-body,
+.walrdlo-game-body * {
+  box-sizing: border-box;
+}
+
+.walrdlo-game-body {
+  margin: 0;
+  overflow: hidden;
+  color: var(--walrdlo-game-navy);
+  background: var(--walrdlo-game-background);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.walrdlo-game {
+  display: grid;
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  padding-top: clamp(2rem, 5.4dvh, 6rem);
+  padding-bottom: clamp(1rem, 2.9dvh, 2.5rem);
+  grid-template-rows: var(--walrdlo-game-topbar-height) minmax(0, 1fr) var(--walrdlo-game-bottombar-height);
+  overflow: hidden;
+}
+
+.walrdlo-game-topbar,
+.walrdlo-game-bottombar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--walrdlo-game-background);
+}
+
+.walrdlo-game-topbar {
+  z-index: 1;
+  padding: 0 1.375rem;
+  border-bottom: 1.5px solid var(--walrdlo-game-divider);
+}
+
+.walrdlo-game-brand {
+  display: inline-flex;
+  height: var(--walrdlo-game-logo-height);
+  align-items: flex-end;
+  align-self: flex-end;
+}
+
+.walrdlo-game-brand img {
+  display: block;
+  width: auto;
+  max-width: none;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+}
+
+.walrdlo-game-brand-group {
+  display: flex;
+  height: 100%;
+  min-width: 0;
+  align-items: flex-end;
+  gap: clamp(0.45rem, 1.5vw, 1rem);
+}
+
+.walrdlo-game-scene-name {
+  padding-bottom: 0.4rem;
+  color: var(--walrdlo-game-navy);
+  font-size: clamp(1.75rem, 5.8vw, 1.25rem);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.walrdlo-game-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--walrdlo-game-action-gap);
+}
+
+.walrdlo-game-action {
+  display: inline-flex;
+  width: var(--walrdlo-game-action-size);
+  height: var(--walrdlo-game-action-size);
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--walrdlo-game-navy);
+  background: var(--walrdlo-game-light);
+  border: 1.5px solid var(--walrdlo-game-navy);
+  border-radius: 50%;
+  cursor: pointer;
+  font: inherit;
+  text-decoration: none;
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+
+.walrdlo-game-action:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.walrdlo-game-action--home {
+  width: auto;
+  min-width: calc(var(--walrdlo-game-action-size) * 1.4);
+  gap: 0.4rem;
+  padding: 0 1rem;
+  color: #fff;
+  background: var(--walrdlo-game-navy);
+  border-color: var(--walrdlo-game-navy);
+  border-radius: 999px;
+}
+
+.walrdlo-game-action__icon {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+}
+
+.walrdlo-game-action--home:hover {
+  color: var(--walrdlo-game-navy);
+  background: var(--walrdlo-game-light);
+  border-color: var(--walrdlo-game-navy);
+}
+
+.walrdlo-game-action:focus-visible,
+.walrdlo-game-start:focus-visible,
+.walrdlo-game-viewport:focus-visible {
+  outline: 3px solid var(--walrdlo-game-light);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px var(--walrdlo-game-navy);
+}
+
+.walrdlo-game-stage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+
+.walrdlo-game-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #8c9ec0;
+  touch-action: none;
+}
+
+.walrdlo-game-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+.walrdlo-game-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.walrdlo-hint-zone {
+  position: absolute;
+  z-index: 1;
+  border: 3px dashed #fff;
+  border-radius: 1.25rem;
+  outline: 3px solid var(--walrdlo-game-navy);
+  outline-offset: 3px;
+  background: transparent;
+  box-shadow: 0 0 18px 5px rgb(255 255 255 / 70%);
+  pointer-events: none;
+}
+
+.walrdlo-hint-zone::after {
+  position: absolute;
+  inset: 0.6rem;
+  border: 2px dotted var(--walrdlo-game-navy);
+  border-radius: 0.8rem;
+  content: "";
+}
+
+.walrdlo-hint-zone[hidden] {
+  display: none;
+}
+
+.walrdlo-game[data-state="active"] .walrdlo-game-viewport {
+  cursor: grab;
+}
+
+.walrdlo-game-viewport.is-panning {
+  cursor: grabbing !important;
+}
+
+.walrdlo-game[data-state="active"] .walrdlo-game-viewport.is-person-hover:not(.is-panning) {
+  cursor: pointer;
+}
+
+.walrdlo-game-viewport.is-negative-hit {
+  cursor: not-allowed !important;
+}
+
+.walrdlo-negative-feedback {
+  position: fixed;
+  z-index: 3;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: rgb(198 40 40 / 90%);
+  color: #fff;
+  font: 700 1rem/1 system-ui, sans-serif;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 25%);
+}
+
+.walrdlo-negative-feedback[hidden] {
+  display: none;
+}
+
+/* Win Widget (Figma: gameScene Long WIN) */
+.walrdlo-win-widget {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: clamp(1.75rem, 4vw, 3.25rem);
+  width: min(90vw, 34rem);
+  max-height: calc(100% - 2rem);
+  border-radius: 1.08rem;
+  background: rgb(255 255 255 / 88%);
+  backdrop-filter: blur(4px);
+  color: var(--walrdlo-game-navy);
+  text-align: center;
+  box-shadow: 0 12px 32px rgb(3 3 127 / 18%);
+  overflow: hidden;
+}
+
+.walrdlo-win-widget[hidden] {
+  display: none;
+}
+
+.walrdlo-game[data-state="won"] .walrdlo-game-viewport {
+  touch-action: auto;
+}
+
+.walrdlo-win-logo {
+  width: clamp(3.5rem, 6vw, 5.1rem);
+  height: auto;
+  display: block;
+}
+
+.walrdlo-win-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.walrdlo-win-text[hidden],
+.walrdlo-daily-leaderboard[hidden],
+.walrdlo-win-btn[hidden] {
+  display: none;
+}
+
+.walrdlo-win-title {
+  margin: 0;
+  font-size: clamp(1.8rem, 3.8vw, 3.2rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.walrdlo-win-time {
+  font-size: clamp(1.6rem, 3.4vw, 2.9rem);
+  font-weight: 400;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.walrdlo-daily-leaderboard {
+  width: min(100%, 28rem);
+  min-height: 0;
+}
+
+.walrdlo-daily-leaderboard__title {
+  margin: 0 0 0.65rem;
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+}
+
+.walrdlo-daily-leaderboard__scroll {
+  max-height: clamp(7rem, 34dvh, 18rem);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid rgb(37 41 136 / 28%);
+  border-radius: 0.65rem;
+  background: rgb(255 255 255 / 75%);
+  touch-action: pan-y;
+}
+
+.walrdlo-daily-leaderboard__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: clamp(0.9rem, 1.8vw, 1.1rem);
+  text-align: left;
+}
+
+.walrdlo-daily-leaderboard__table th,
+.walrdlo-daily-leaderboard__table td {
+  padding: 0.55rem 0.8rem;
+}
+
+.walrdlo-daily-leaderboard__table thead {
+  position: sticky;
+  top: 0;
+  background: #e8efff;
+}
+
+.walrdlo-daily-leaderboard__table th:last-child,
+.walrdlo-daily-leaderboard__table td:last-child {
+  text-align: right;
+}
+
+.walrdlo-daily-leaderboard__table tbody tr+tr {
+  border-top: 1px solid rgb(37 41 136 / 14%);
+}
+
+.walrdlo-win-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.walrdlo-win-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 10.5rem;
+  padding: 0.55rem 1.5rem;
+  border: 2px solid var(--walrdlo-game-navy);
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: clamp(0.95rem, 1.4vw, 1.2rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.walrdlo-win-btn--next {
+  color: #f3f3f9;
+  background: #40409e;
+}
+
+.walrdlo-win-btn--home {
+  color: #40409e;
+  background: #f2f2f8;
+}
+
+.walrdlo-win-btn--next:hover {
+  color: #40409e;
+  background: #f2f2f8;
+}
+
+.walrdlo-win-btn--home:hover {
+  color: #fff;
+  background: #40409e;
+}
+
+.walrdlo-game-start {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  color: #fff;
+  background: var(--walrdlo-game-overlay);
+  border: 0;
+  cursor: pointer;
+  font: 400 clamp(1rem, 1.5vw, 1.2rem) Georgia, "Times New Roman", serif;
+  text-align: center;
+}
+
+.walrdlo-game-start span {
+  display: inline-block;
+  transition: transform 140ms ease;
+}
+
+.walrdlo-game-start:hover span {
+  transform: scale(1.06);
+}
+
+.walrdlo-game-start:disabled {
+  cursor: wait;
+}
+
+.walrdlo-game-start:disabled span {
+  transform: none;
+}
+
+.walrdlo-game-start[hidden] {
+  display: none;
+}
+
+.walrdlo-game-bottombar {
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: clamp(2rem, 6dvh, 5.375rem);
+  gap: 1.15rem;
+  border-top: 1.5px solid var(--walrdlo-game-divider);
+}
+
+.walrdlo-game-timer {
+  color: var(--walrdlo-game-navy);
+  font-size: var(--walrdlo-game-timer-size);
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.walrdlo-time-centiseconds {
+  display: inline-block;
+  font-size: max(var(--walrdlo-game-centiseconds-min-size), var(--walrdlo-game-centiseconds-ratio));
+  line-height: 1;
+  vertical-align: baseline;
+}
+
+.walrdlo-game-seed {
+  margin: 0;
+  color: var(--walrdlo-game-navy);
+  font-size: var(--walrdlo-game-seed-size);
+  letter-spacing: 0.02em;
+}
+
+.walrdlo-game-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 480px) {
+  :root {
+    --walrdlo-game-action-size: 2.35rem;
+    --walrdlo-game-action-gap: 0.35rem;
+    --walrdlo-game-bottombar-height: 6rem;
+    --walrdlo-game-seed-size: 0.85rem;
+  }
+
+  .walrdlo-game-bottombar {
+    padding-top: 0;
+    justify-content: center;
+    gap: 0.45rem;
+  }
+
+  .walrdlo-game-action--home {
+    min-width: 3.6rem;
+    padding-inline: 0.7rem;
+    font-size: 0.9rem;
+  }
+}

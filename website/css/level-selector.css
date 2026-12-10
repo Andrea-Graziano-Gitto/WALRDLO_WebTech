@@ -1,0 +1,335 @@
+/* ==========================================================================
+   WALRDLO Level Selector — Tunable Variables & Modular Layout
+   Inherits shell, topbar, and outer spacing from game.css.
+   ========================================================================== */
+
+:root {
+  /* Palette */
+  --walrdlo-selector-bg: #c7ddfc;
+  --walrdlo-selector-surface: #ffffff;
+  --walrdlo-selector-soft: #f6f9ff;
+  --walrdlo-selector-tint: #ddeafc;
+  --walrdlo-selector-navy: #252988;
+  --walrdlo-selector-navy-deep: #1e237a;
+  --walrdlo-selector-muted: #5a6484;
+  --walrdlo-selector-border: #252988;
+
+  /* Split & Sizing */
+  --walrdlo-selector-split: minmax(0, 1fr) minmax(0, 1fr);
+  /* Exact 50/50 split */
+  --walrdlo-selector-details-pad: clamp(1.5rem, 4vw, 4rem);
+  --walrdlo-selector-details-gap: clamp(1rem, 2.5vh, 2rem);
+
+  /* Bottom Level Track Spacing */
+  --walrdlo-selector-stage-gap: clamp(5rem, 3.5dvh, 2.5rem);
+  --walrdlo-selector-pill-size: clamp(2.6rem, 5.5vw, 5.25rem);
+  --walrdlo-selector-track-pad-x: clamp(1rem, 4vw, 3.5rem);
+  --walrdlo-selector-track-gap: clamp(0.15rem, 0.8vw, 0.75rem);
+}
+
+.walrdlo-game.walrdlo-selector {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.walrdlo-selector-stage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-bottom: 1.5px solid var(--walrdlo-selector-border);
+  background: var(--walrdlo-selector-tint);
+}
+
+.walrdlo-selector-card {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  grid-template-columns: var(--walrdlo-selector-split);
+  align-items: stretch;
+}
+
+/* Placeholder container: fits stage height without overflowing */
+.walrdlo-selector-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--walrdlo-selector-tint);
+}
+
+.walrdlo-selector-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.walrdlo-selector-details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  gap: var(--walrdlo-selector-details-gap);
+  padding: var(--walrdlo-selector-details-pad);
+  background: var(--walrdlo-selector-surface);
+  text-align: center;
+}
+
+.walrdlo-selector-title {
+  margin: 0;
+  color: var(--walrdlo-selector-navy-deep);
+  font-size: clamp(1.4rem, 2.5vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.walrdlo-selector-badges {
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.625rem;
+}
+
+.walrdlo-selector-badge {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1.15rem;
+  color: var(--walrdlo-selector-navy);
+  background: var(--walrdlo-selector-soft);
+  border: 1px solid var(--walrdlo-selector-border);
+  border-radius: 999px;
+  font-size: clamp(0.85rem, 1.3vw, 1.1rem);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.walrdlo-selector-cta {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: clamp(0.8rem, 2vh, 1.35rem);
+  padding-top: clamp(0.5rem, 2.5vh, 2rem);
+}
+
+.walrdlo-selector-btn {
+  display: inline-flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.25rem;
+  border: 1.5px solid var(--walrdlo-selector-border);
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: clamp(1rem, 1.6vw, 1.35rem);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Start Level: inverted palette hover matching Daily button */
+.walrdlo-selector-btn--start {
+  color: var(--walrdlo-selector-soft);
+  background: var(--walrdlo-selector-navy);
+  border-color: var(--walrdlo-selector-navy);
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.walrdlo-selector-btn--start:hover:not(:disabled) {
+  color: var(--walrdlo-selector-navy-deep);
+  background: var(--walrdlo-selector-tint);
+}
+
+.walrdlo-selector-btn--start:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* Recorded level time: keep the previous Back button's visual treatment. */
+.walrdlo-selector-btn--time {
+  color: var(--walrdlo-selector-navy);
+  background: var(--walrdlo-selector-tint);
+  cursor: default;
+}
+
+/* Bottombar level track: fills full width, adjustable gap from central stage */
+.walrdlo-selector-bottombar {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  justify-content: center;
+  margin-top: var(--walrdlo-selector-stage-gap);
+  padding: 0;
+  border-top: 0;
+}
+
+.walrdlo-selector-track {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: var(--walrdlo-selector-track-gap);
+  padding: 0.5rem var(--walrdlo-selector-track-pad-x);
+  overflow: visible;
+}
+
+/* Level item/card: perfect circle, scales up on hover */
+.walrdlo-level-pill {
+  display: inline-flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  width: var(--walrdlo-selector-pill-size);
+  height: var(--walrdlo-selector-pill-size);
+  padding: 0;
+  border: 1.5px solid var(--walrdlo-selector-border);
+  border-radius: 50%;
+  cursor: pointer;
+  font-family: inherit;
+  line-height: 1.1;
+  white-space: nowrap;
+  transition: transform 140ms ease, background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.walrdlo-level-pill:not(:disabled):hover {
+  transform: scale(1.08);
+}
+
+.walrdlo-level-pill__label {
+  font-size: clamp(0.55rem, 0.9vw, 0.85rem);
+  font-weight: 500;
+}
+
+.walrdlo-level-pill__num {
+  font-size: clamp(0.85rem, 1.35vw, 1.25rem);
+  font-weight: 600;
+}
+
+/* 3 Level States: completed, available (da completare), locked (bloccato) */
+.walrdlo-level-pill--completed {
+  color: var(--walrdlo-selector-navy-deep);
+  background: var(--walrdlo-selector-surface);
+}
+
+.walrdlo-level-pill--completed:hover {
+  color: var(--walrdlo-selector-soft);
+  background: var(--walrdlo-selector-navy);
+}
+
+.walrdlo-level-pill--available {
+  color: var(--walrdlo-selector-soft);
+  background: var(--walrdlo-selector-navy);
+}
+
+.walrdlo-level-pill--available:hover {
+  color: var(--walrdlo-selector-navy-deep);
+  background: var(--walrdlo-selector-bg);
+}
+
+.walrdlo-level-pill--locked {
+  color: var(--walrdlo-selector-muted);
+  background: var(--walrdlo-selector-tint);
+  border-color: transparent;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.walrdlo-level-pill.is-selected {
+  box-shadow: 0 0 0 2px var(--walrdlo-selector-soft), 0 0 0 4px var(--walrdlo-selector-navy);
+}
+
+.walrdlo-level-dots {
+  flex: 0 1 auto;
+  padding: 0;
+  color: var(--walrdlo-selector-navy-deep);
+  font-size: clamp(0.75rem, 1.2vw, 1.25rem);
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+}
+
+@media (max-width: 820px),
+(max-aspect-ratio: 1/1) {
+  .walrdlo-selector-card {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .walrdlo-selector-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .walrdlo-selector-details {
+    gap: clamp(0.5rem, 1.5vh, 1rem);
+    padding: clamp(0.75rem, 2.5vh, 1.5rem);
+  }
+
+  .walrdlo-selector-cta {
+    gap: 0.5rem;
+    padding-top: 0.25rem;
+  }
+
+  .walrdlo-selector-track {
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 700px) {
+  .walrdlo-game-body:has(.walrdlo-selector) {
+    overflow-y: auto;
+  }
+
+  .walrdlo-game.walrdlo-selector {
+    height: auto;
+    min-height: 100dvh;
+    grid-template-rows: var(--walrdlo-game-topbar-height) minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: visible;
+  }
+
+  .walrdlo-selector-stage {
+    overflow: visible;
+  }
+
+  .walrdlo-selector-card {
+    height: 100%;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .walrdlo-selector-preview {
+    height: clamp(11rem, 32dvh, 16rem);
+  }
+
+  .walrdlo-selector-details {
+    overflow: visible;
+  }
+
+  .walrdlo-selector-track {
+    display: grid;
+    grid-template-columns: repeat(5, auto);
+    justify-content: center;
+    gap: 0.65rem 0.5rem;
+    overflow-x: visible;
+    padding-inline: 0.75rem;
+  }
+
+  .walrdlo-level-dots {
+    display: none;
+  }
+}

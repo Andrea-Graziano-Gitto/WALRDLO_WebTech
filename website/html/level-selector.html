@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#C7DDFC">
+  <title>WALRDLO — Level Selector</title>
+  <link rel="stylesheet" href="../css/game.css">
+  <link rel="stylesheet" href="../css/level-selector.css">
+  <link rel="stylesheet" href="../css/wallet.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js" ></script>
+  <script src="../js/time-format.js" defer></script>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/wallet.js" defer></script>
+  <script src="../js/level-selector.js" defer></script>
+</head>
+<body class="walrdlo-game-body">
+  <div class="walrdlo-game walrdlo-selector">
+    <header class="walrdlo-game-topbar">
+      <div class="walrdlo-game-brand-group">
+        <a class="walrdlo-game-brand" href="./index.html" aria-label="WALRDLO home">
+          <img src="../img/logo.svg" alt="WALRDLO logo">
+        </a>
+        <span class="walrdlo-game-scene-name">Level Selector</span>
+      </div>
+
+      <nav class="walrdlo-game-actions" aria-label="Game actions">
+        <div class="walrdlo-wallet" role="status" aria-live="polite">
+          <svg class="walrdlo-wallet__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" fill="currentColor"></circle>
+            <circle cx="12" cy="12" r="5.5" fill="none" stroke="var(--walrdlo-game-light)" stroke-width="1.5"></circle>
+          </svg>
+          <span class="walrdlo-wallet__balance" id="walrdlo-wallet-balance">…</span>
+          <span>coins</span>
+        </div>
+        <a class="walrdlo-game-action walrdlo-game-action--home" href="./index.html" aria-label="Return home">
+          <svg class="walrdlo-game-action__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+          </svg>
+          Home
+        </a>
+      </nav>
+    </header>
+    <p class="walrdlo-wallet-status" id="walrdlo-wallet-status" role="status" aria-live="polite" hidden></p>
+
+    <main class="walrdlo-selector-stage">
+      <section class="walrdlo-selector-card" aria-labelledby="walrdlo-level-title">
+        <div class="walrdlo-selector-preview">
+          <img
+            id="walrdlo-level-image"
+            src=""
+            alt="Level preview"
+            draggable="false"
+          >
+        </div>
+
+        <div class="walrdlo-selector-details">
+          <h1 class="walrdlo-selector-title" id="walrdlo-level-title"></h1>
+
+          <div class="walrdlo-selector-badges">
+            <span class="walrdlo-selector-badge" id="walrdlo-level-size"></span>
+            <span class="walrdlo-selector-badge" id="walrdlo-level-crowd"></span>
+            <span class="walrdlo-selector-badge" id="walrdlo-level-reward"></span>
+          </div>
+
+          <div class="walrdlo-selector-cta">
+            <button class="walrdlo-selector-btn walrdlo-selector-btn--start" id="walrdlo-level-start" type="button">
+              Start Level
+            </button>
+            <output class="walrdlo-selector-btn walrdlo-selector-btn--time" id="walrdlo-level-time"
+              aria-label="Recorded level time">--:--:--:<span
+                class="walrdlo-time-centiseconds">--</span></output>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="walrdlo-game-bottombar walrdlo-selector-bottombar">
+      <div class="walrdlo-selector-track" id="walrdlo-level-track" role="listbox" aria-label="Select a level"></div>
+    </footer>
+  </div>
+</body>
+</html>
