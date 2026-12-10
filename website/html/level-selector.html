@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../css/level-selector.css">
   <link rel="stylesheet" href="../css/wallet.css">
   <script src="https://code.jquery.com/jquery-3.6.0.min.js" ></script>
+  <script src="../js/time-format.js" defer></script>
   <script src="../js/api.js" defer></script>
   <script src="../js/wallet.js" defer></script>
   <script src="../js/level-selector.js" defer></script>
@@ -67,7 +68,8 @@
               Start Level
             </button>
             <output class="walrdlo-selector-btn walrdlo-selector-btn--time" id="walrdlo-level-time"
-              aria-label="Recorded level time">--:--:--</output>
+              aria-label="Recorded level time">--:--:--:<span
+                class="walrdlo-time-centiseconds">--</span></output>
           </div>
         </div>
       </section>

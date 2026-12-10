@@ -41,6 +41,41 @@ def init_db(db_path: Optional[Path] = None) -> None:
     with sqlite3.connect(target) as conn:
         conn.execute("PRAGMA foreign_keys = ON;")
         conn.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
+        daily_columns = {
+            row[1]
+            for row in conn.execute(
+                "PRAGMA table_info(daily_completions)"
+            ).fetchall()
+        }
+        if "best_time_centiseconds" not in daily_columns:
+            conn.execute(
+                "ALTER TABLE daily_completions ADD COLUMN best_time_centiseconds INTEGER"
+            )
+            conn.execute(
+                """
+                UPDATE daily_completions
+                SET best_time_centiseconds = best_time_seconds * 100
+                WHERE best_time_centiseconds IS NULL
+                """
+            )
+        progress_columns = {
+            row[1]
+            for row in conn.execute(
+                "PRAGMA table_info(user_level_progress)"
+            ).fetchall()
+        }
+        if "best_time_centiseconds" not in progress_columns:
+            conn.execute(
+                "ALTER TABLE user_level_progress ADD COLUMN best_time_centiseconds INTEGER"
+            )
+            conn.execute(
+                """
+                UPDATE user_level_progress
+                SET best_time_centiseconds = best_time_seconds * 100
+                WHERE best_time_seconds IS NOT NULL
+                  AND best_time_centiseconds IS NULL
+                """
+            )
         user_columns = {
             row[1]
             for row in conn.execute("PRAGMA table_info(users)").fetchall()
@@ -141,6 +176,7 @@ def get_levels_for_user(user_id: Optional[int]) -> list[dict[str, Any]]:
                 "reward_coins": r["reward_coins"],
                 "status": "available" if r["number"] == 1 else "locked",
                 "best_time_seconds": None,
+                "best_time_centiseconds": None,
                 "image": r["preview_image"],
             }
             for r in rows
@@ -151,7 +187,9 @@ def get_levels_for_user(user_id: Optional[int]) -> list[dict[str, Any]]:
         SELECT l.id, l.number, l.name, l.size_label, l.crowd_label, l.reward_coins,
                l.preview_image, l.scene_image, l.scene_json,
                COALESCE(p.status, CASE WHEN l.number = 1 THEN 'available' ELSE 'locked' END) AS status,
-               p.best_time_seconds
+               p.best_time_seconds,
+               COALESCE(p.best_time_centiseconds, p.best_time_seconds * 100)
+                   AS best_time_centiseconds
         FROM levels l
         LEFT JOIN user_level_progress p
           ON p.level_id = l.id AND p.user_id = ?
@@ -171,6 +209,7 @@ def get_levels_for_user(user_id: Optional[int]) -> list[dict[str, Any]]:
             "reward_coins": r["reward_coins"],
             "status": r["status"],
             "best_time_seconds": r["best_time_seconds"],
+            "best_time_centiseconds": r["best_time_centiseconds"],
             "image": r["preview_image"],
         }
         for r in rows
@@ -186,7 +225,12 @@ def get_level_by_id(level_id: int) -> Optional[dict[str, Any]]:
     return dict(row) if row else None
 
 
-def complete_story_level(user_id: int, level_id: int, elapsed_seconds: int) -> dict[str, Any]:
+def complete_story_level(
+    user_id: int,
+    level_id: int,
+    elapsed_seconds: int,
+    elapsed_centiseconds: Optional[int] = None,
+) -> dict[str, Any]:
     conn = get_db()
     level = get_level_by_id(level_id)
     if not level:
@@ -199,14 +243,22 @@ def complete_story_level(user_id: int, level_id: int, elapsed_seconds: int) -> d
 
     first_completion = progress is None or progress["status"] != "completed"
     coins_awarded = int(level["reward_coins"]) if first_completion else 0
+    precise_time = (
+        elapsed_seconds * 100
+        if elapsed_centiseconds is None
+        else elapsed_centiseconds
+    )
 
     if progress is None:
         conn.execute(
             """
-            INSERT INTO user_level_progress (user_id, level_id, status, best_time_seconds, completed_at)
-            VALUES (?, ?, 'completed', ?, datetime('now'))
+            INSERT INTO user_level_progress (
+                user_id, level_id, status, best_time_seconds,
+                best_time_centiseconds, completed_at
+            )
+            VALUES (?, ?, 'completed', ?, ?, datetime('now'))
             """,
-            (user_id, level_id, elapsed_seconds),
+            (user_id, level_id, elapsed_seconds, precise_time),
         )
     elif progress["status"] != "completed":
         conn.execute(
@@ -214,10 +266,11 @@ def complete_story_level(user_id: int, level_id: int, elapsed_seconds: int) -> d
             UPDATE user_level_progress
             SET status = 'completed',
                 best_time_seconds = ?,
+                best_time_centiseconds = ?,
                 completed_at = COALESCE(completed_at, datetime('now'))
             WHERE user_id = ? AND level_id = ?
             """,
-            (elapsed_seconds, user_id, level_id),
+            (elapsed_seconds, precise_time, user_id, level_id),
         )
 
     if coins_awarded > 0:
@@ -265,12 +318,36 @@ def get_daily_status(user_id: int, daily_date: str) -> Optional[dict[str, Any]]:
     return dict(row) if row else None
 
 
+def get_daily_leaderboard(daily_date: str) -> list[dict[str, Any]]:
+    conn = get_db()
+    rows = conn.execute(
+        """
+        SELECT u.username,
+               COALESCE(d.best_time_centiseconds, d.best_time_seconds * 100)
+                   AS time_centiseconds
+        FROM daily_completions AS d
+        JOIN users AS u ON u.id = d.user_id
+        WHERE d.daily_date = ?
+        ORDER BY time_centiseconds ASC, u.username COLLATE NOCASE ASC
+        """,
+        (daily_date,),
+    ).fetchall()
+    return [
+        {
+            "username": row["username"],
+            "time_centiseconds": int(row["time_centiseconds"]),
+        }
+        for row in rows
+    ]
+
+
 def complete_daily(
     user_id: int,
     daily_date: str,
     seed: str,
     elapsed_seconds: int,
     reward_coins: int = 10,
+    elapsed_centiseconds: Optional[int] = None,
 ) -> dict[str, Any]:
     conn = get_db()
     existing = get_daily_status(user_id, daily_date)
@@ -278,12 +355,27 @@ def complete_daily(
     coins_awarded = reward_coins if first_completion else 0
 
     if existing is None:
+        precise_time = (
+            elapsed_seconds * 100
+            if elapsed_centiseconds is None
+            else elapsed_centiseconds
+        )
         conn.execute(
             """
-            INSERT INTO daily_completions (user_id, daily_date, seed, best_time_seconds, coins_awarded)
-            VALUES (?, ?, ?, ?, ?)
+            INSERT INTO daily_completions (
+                user_id, daily_date, seed, best_time_seconds,
+                best_time_centiseconds, coins_awarded
+            )
+            VALUES (?, ?, ?, ?, ?, ?)
             """,
-            (user_id, daily_date, seed, elapsed_seconds, coins_awarded),
+            (
+                user_id,
+                daily_date,
+                seed,
+                elapsed_seconds,
+                precise_time,
+                coins_awarded,
+            ),
         )
         conn.execute(
             "UPDATE users SET coins = coins + ? WHERE id = ?",

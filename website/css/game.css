@@ -12,6 +12,8 @@
   --walrdlo-game-action-size: clamp(2.4rem, 4vw, 3.6rem);
   --walrdlo-game-action-gap: clamp(0.75rem, 2vw, 1.9rem);
   --walrdlo-game-timer-size: clamp(2.5rem, 5.5vw, 4.25rem);
+  --walrdlo-game-centiseconds-ratio: 40%;
+  --walrdlo-game-centiseconds-min-size: 0.55rem;
   --walrdlo-game-seed-size: 1rem;
 }
 
@@ -106,6 +108,8 @@
   cursor: pointer;
   font: inherit;
   text-decoration: none;
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
 }
 
 .walrdlo-game-action:disabled {
@@ -132,7 +136,9 @@
 }
 
 .walrdlo-game-action--home:hover {
-  background: var(--walrdlo-game-navy-hover);
+  color: var(--walrdlo-game-navy);
+  background: var(--walrdlo-game-light);
+  border-color: var(--walrdlo-game-navy);
 }
 
 .walrdlo-game-action:focus-visible,
@@ -246,16 +252,23 @@
   justify-content: center;
   gap: 1.5rem;
   padding: clamp(1.75rem, 4vw, 3.25rem);
+  width: min(90vw, 34rem);
+  max-height: calc(100% - 2rem);
   border-radius: 1.08rem;
   background: rgb(255 255 255 / 88%);
   backdrop-filter: blur(4px);
   color: var(--walrdlo-game-navy);
   text-align: center;
   box-shadow: 0 12px 32px rgb(3 3 127 / 18%);
+  overflow: hidden;
 }
 
 .walrdlo-win-widget[hidden] {
   display: none;
+}
+
+.walrdlo-game[data-state="won"] .walrdlo-game-viewport {
+  touch-action: auto;
 }
 
 .walrdlo-win-logo {
@@ -271,6 +284,12 @@
   gap: 0.25rem;
 }
 
+.walrdlo-win-text[hidden],
+.walrdlo-daily-leaderboard[hidden],
+.walrdlo-win-btn[hidden] {
+  display: none;
+}
+
 .walrdlo-win-title {
   margin: 0;
   font-size: clamp(1.8rem, 3.8vw, 3.2rem);
@@ -283,6 +302,54 @@
   font-weight: 400;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
+}
+
+.walrdlo-daily-leaderboard {
+  width: min(100%, 28rem);
+  min-height: 0;
+}
+
+.walrdlo-daily-leaderboard__title {
+  margin: 0 0 0.65rem;
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+}
+
+.walrdlo-daily-leaderboard__scroll {
+  max-height: clamp(7rem, 34dvh, 18rem);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid rgb(37 41 136 / 28%);
+  border-radius: 0.65rem;
+  background: rgb(255 255 255 / 75%);
+  touch-action: pan-y;
+}
+
+.walrdlo-daily-leaderboard__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: clamp(0.9rem, 1.8vw, 1.1rem);
+  text-align: left;
+}
+
+.walrdlo-daily-leaderboard__table th,
+.walrdlo-daily-leaderboard__table td {
+  padding: 0.55rem 0.8rem;
+}
+
+.walrdlo-daily-leaderboard__table thead {
+  position: sticky;
+  top: 0;
+  background: #e8efff;
+}
+
+.walrdlo-daily-leaderboard__table th:last-child,
+.walrdlo-daily-leaderboard__table td:last-child {
+  text-align: right;
+}
+
+.walrdlo-daily-leaderboard__table tbody tr+tr {
+  border-top: 1px solid rgb(37 41 136 / 14%);
 }
 
 .walrdlo-win-actions {
@@ -306,6 +373,7 @@
   letter-spacing: 0.04em;
   text-decoration: none;
   cursor: pointer;
+  transition: color 140ms ease, background-color 140ms ease;
 }
 
 .walrdlo-win-btn--next {
@@ -316,6 +384,16 @@
 .walrdlo-win-btn--home {
   color: #40409e;
   background: #f2f2f8;
+}
+
+.walrdlo-win-btn--next:hover {
+  color: #40409e;
+  background: #f2f2f8;
+}
+
+.walrdlo-win-btn--home:hover {
+  color: #fff;
+  background: #40409e;
 }
 
 .walrdlo-game-start {
@@ -368,6 +446,13 @@
   font-weight: 600;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
+}
+
+.walrdlo-time-centiseconds {
+  display: inline-block;
+  font-size: max(var(--walrdlo-game-centiseconds-min-size), var(--walrdlo-game-centiseconds-ratio));
+  line-height: 1;
+  vertical-align: baseline;
 }
 
 .walrdlo-game-seed {

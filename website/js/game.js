@@ -31,8 +31,11 @@
   const $status = $('#walrdlo-game-status');
   const $logoImage = $('.walrdlo-game-brand img').first();
   const $winWidget = $('#walrdlo-win-widget');
+  const $winText = $('#walrdlo-win-text');
   const $winTime = $('#walrdlo-win-time');
   const $winNext = $('#walrdlo-win-next');
+  const $dailyLeaderboard = $('#walrdlo-daily-leaderboard');
+  const $dailyLeaderboardEntries = $('#walrdlo-daily-leaderboard-entries');
   const $negativeFeedback = $('#walrdlo-negative-feedback');
   const $hintZone = $('#walrdlo-hint-zone');
   const $helpButton = $('#walrdlo-help-button');
@@ -237,17 +240,57 @@
     zoomAt(rect.left + rect.width / 2, rect.top + rect.height / 2, factor);
   }
 
-  function formatElapsed(seconds) {
-    const hours = Math.floor(seconds / 3600);
-    const minutes = Math.floor((seconds % 3600) / 60);
-    const remainingSeconds = seconds % 60;
-    return [hours, minutes, remainingSeconds].map(value => String(value).padStart(2, '0')).join(':');
+  function showLeaderboardMessage(message) {
+    const $row = $('<tr>');
+    $row.append($('<td>', { colspan: 2, text: message }));
+    $dailyLeaderboardEntries.empty().append($row);
+  }
+
+  async function loadDailyLeaderboard() {
+    if (!$dailyLeaderboardEntries.length) return;
+
+    showLeaderboardMessage('Loading daily results…');
+    try {
+      if (!window.walrdloApi || typeof window.walrdloApi.getDailyLeaderboard !== 'function') {
+        throw new Error('The daily leaderboard API is unavailable.');
+      }
+
+      const result = await window.walrdloApi.getDailyLeaderboard();
+      if (!result || !Array.isArray(result.entries) || result.entries.some(entry =>
+        !entry || typeof entry.username !== 'string' ||
+        !Number.isSafeInteger(entry.time_centiseconds) || entry.time_centiseconds < 0
+      )) {
+        throw new Error('The daily leaderboard response is invalid.');
+      }
+
+      if (result.entries.length === 0) {
+        showLeaderboardMessage('No daily times yet.');
+        return;
+      }
+
+      $dailyLeaderboardEntries.empty();
+      result.entries.forEach(entry => {
+        const $row = $('<tr>');
+        const $time = $('<time>', {
+          datetime: `PT${(entry.time_centiseconds / 100).toFixed(2)}S`
+        });
+        window.walrdloTime.render($time, entry.time_centiseconds);
+        $row.append(
+          $('<td>').append($time),
+          $('<td>', { text: entry.username })
+        );
+        $dailyLeaderboardEntries.append($row);
+      });
+    } catch (error) {
+      console.error('WALRDLO daily leaderboard request failed:', error);
+      showLeaderboardMessage('Unable to load the daily leaderboard.');
+    }
   }
 
   function updateTimer() {
-    const elapsed = Math.floor((Date.now() - startedAt) / 1000);
-    $timer.text(formatElapsed(elapsed));
-    timer.dateTime = `PT${elapsed}S`;
+    const elapsedCentiseconds = Math.max(0, Math.floor((performance.now() - startedAt) / 10));
+    window.walrdloTime.render($timer, elapsedCentiseconds);
+    timer.dateTime = `PT${(elapsedCentiseconds / 100).toFixed(2)}S`;
   }
 
   async function notifyBackendStarted() {
@@ -274,9 +317,9 @@
     usedHelp = false;
     $game.attr('data-state', 'active');
     $startButton.prop('hidden', true);
-    startedAt = Date.now();
+    startedAt = performance.now();
     updateTimer();
-    timerIntervalId = window.setInterval(updateTimer, 1000);
+    timerIntervalId = window.setInterval(updateTimer, 10);
     viewport.focus({ preventScroll: true });
     void notifyBackendStarted();
   }
@@ -291,17 +334,24 @@
       window.clearInterval(timerIntervalId);
       timerIntervalId = null;
     }
-    updateTimer();
+    const elapsedCentiseconds = Math.max(0, Math.floor((performance.now() - startedAt) / 10));
+    window.walrdloTime.render($timer, elapsedCentiseconds);
+    timer.dateTime = `PT${(elapsedCentiseconds / 100).toFixed(2)}S`;
+    const isDailyMode = mode === 'daily';
+    $winText.prop('hidden', isDailyMode);
+    $dailyLeaderboard.prop('hidden', !isDailyMode);
+    $winNext.prop('hidden', isDailyMode);
+    $winWidget.attr(
+      'aria-labelledby',
+      isDailyMode ? 'walrdlo-daily-leaderboard-title' : 'walrdlo-win-title'
+    );
     if ($winTime.length) {
-      $winTime.text($timer.text());
+      window.walrdloTime.render($winTime, elapsedCentiseconds);
       winTime.dateTime = timer.dateTime;
     }
     if ($winNext.length && (mode === 'infinite' || mode === 'endless')) {
       $winNext.text('Next Level');
       $winNext.attr('href', './game.html?mode=infinite');
-    } else if ($winNext.length && mode === 'daily') {
-      $winNext.text('Leaderboard');
-      $winNext.attr('href', './leaderboard.html');
     } else if ($winNext.length && mode === 'story' && levelParam) {
       const currentLevel = Number(levelParam);
       if (Number.isFinite(currentLevel) && currentLevel < 10) {
@@ -318,10 +368,11 @@
     showStatus('Found g1! You win.');
 
     if (window.walrdloApi && !usedHelp) {
-      const elapsedSeconds = startedAt ? Math.max(0, Math.floor((Date.now() - startedAt) / 1000)) : 0;
+      const elapsedSeconds = Math.floor(elapsedCentiseconds / 100);
       const payload = {
         mode,
         elapsed_seconds: elapsedSeconds,
+        elapsed_centiseconds: elapsedCentiseconds,
         seed: $seedLabel.text().replace(/^Seed : /, '')
       };
       if (mode === 'story' && levelParam) {
@@ -339,7 +390,12 @@
           if (error.status !== 401) {
             console.error('WALRDLO completion sync failed:', error);
           }
+        })
+        .finally(() => {
+          if (isDailyMode) void loadDailyLeaderboard();
         });
+    } else if (isDailyMode) {
+      void loadDailyLeaderboard();
     }
   }
 

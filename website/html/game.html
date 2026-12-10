@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../css/game.css">
   <link rel="stylesheet" href="../css/wallet.css">
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="../js/time-format.js" defer></script>
   <script src="../js/api.js" defer></script>
   <script src="../js/wallet.js" defer></script>
   <script src="../js/game.js" defer></script>
@@ -68,10 +69,31 @@
         <div class="walrdlo-win-widget" id="walrdlo-win-widget" role="dialog" aria-modal="true"
           aria-labelledby="walrdlo-win-title" hidden>
           <img class="walrdlo-win-logo" src="../img/logo.svg" alt="WALRDLO logo">
-          <div class="walrdlo-win-text">
+          <div class="walrdlo-win-text" id="walrdlo-win-text">
             <h2 class="walrdlo-win-title" id="walrdlo-win-title">Found it</h2>
-            <time class="walrdlo-win-time" id="walrdlo-win-time">00:00:00</time>
+            <time class="walrdlo-win-time" id="walrdlo-win-time">00:00:00:<span
+                class="walrdlo-time-centiseconds">00</span></time>
           </div>
+          <section class="walrdlo-daily-leaderboard" id="walrdlo-daily-leaderboard"
+            aria-labelledby="walrdlo-daily-leaderboard-title" hidden>
+            <h2 class="walrdlo-daily-leaderboard__title" id="walrdlo-daily-leaderboard-title">Daily leaderboard</h2>
+            <div class="walrdlo-daily-leaderboard__scroll" role="region" aria-label="Daily leaderboard entries"
+              tabindex="0">
+              <table class="walrdlo-daily-leaderboard__table">
+                <thead>
+                  <tr>
+                    <th scope="col">Time</th>
+                    <th scope="col">Username</th>
+                  </tr>
+                </thead>
+                <tbody id="walrdlo-daily-leaderboard-entries">
+                  <tr>
+                    <td colspan="2">Loading daily results…</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
           <div class="walrdlo-win-actions">
             <a class="walrdlo-win-btn walrdlo-win-btn--next" id="walrdlo-win-next" href="./level-selector.html">Next
               Level</a>
@@ -84,7 +106,8 @@
     </main>
 
     <footer class="walrdlo-game-bottombar">
-      <time class="walrdlo-game-timer" id="walrdlo-game-timer" datetime="PT0S">00:00:00</time>
+      <time class="walrdlo-game-timer" id="walrdlo-game-timer" datetime="PT0S">00:00:00:<span
+          class="walrdlo-time-centiseconds">00</span></time>
       <p class="walrdlo-game-seed" id="walrdlo-game-seed"></p>
     </footer>
 

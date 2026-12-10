@@ -47,6 +47,9 @@
         body: JSON.stringify(payload || {})
       });
     },
+    getDailyLeaderboard() {
+      return request('/api/leaderboard/daily', { method: 'GET', cache: 'no-store' });
+    },
     getMe() {
       return request('/api/auth/me', { method: 'GET', cache: 'no-store' });
     },

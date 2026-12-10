@@ -15,6 +15,7 @@ from app.database import (
     complete_daily,
     complete_infinite,
     complete_story_level,
+    get_daily_leaderboard,
     get_daily_status,
     get_db,
     get_level_by_id,
@@ -92,6 +93,13 @@ def list_levels():
     return jsonify({"levels": levels}), 200
 
 
+@game_api_bp.route("/leaderboard/daily", methods=["GET"])
+def daily_leaderboard():
+    today_str = datetime.now(timezone.utc).date().isoformat()
+    entries = get_daily_leaderboard(today_str)
+    return jsonify({"date": today_str, "entries": entries}), 200
+
+
 @game_api_bp.route("/mode/<string:mode>", methods=["POST"])
 def select_mode(mode: str):
     if mode not in {"daily", "infinite", "story"}:
@@ -162,6 +170,18 @@ def complete_game():
     if not isinstance(elapsed_seconds, int) or elapsed_seconds < 0:
         return jsonify({"error": "elapsed_seconds must be a non-negative integer."}), 400
 
+    elapsed_centiseconds = payload.get("elapsed_centiseconds")
+    if elapsed_centiseconds is None:
+        elapsed_centiseconds = elapsed_seconds * 100
+    elif (
+        not isinstance(elapsed_centiseconds, int)
+        or elapsed_centiseconds < 0
+        or elapsed_centiseconds // 100 != elapsed_seconds
+    ):
+        return jsonify({
+            "error": "elapsed_centiseconds must match elapsed_seconds.",
+        }), 400
+
     if session.pop("walrdlo_active_game_help_used", False):
         user = get_user_by_id(user_id)
         if user is None:
@@ -179,7 +199,12 @@ def complete_game():
         if not isinstance(level_id, int):
             return jsonify({"error": "level_id is required for story mode."}), 400
         try:
-            result = complete_story_level(user_id, level_id, elapsed_seconds)
+            result = complete_story_level(
+                user_id,
+                level_id,
+                elapsed_seconds,
+                elapsed_centiseconds=elapsed_centiseconds,
+            )
         except ValueError as exc:
             return jsonify({"error": str(exc)}), 404
         return jsonify(result), 200
@@ -187,7 +212,13 @@ def complete_game():
     if mode == "daily":
         today_str = datetime.now(timezone.utc).date().isoformat()
         seed = str(payload.get("seed") or today_str)
-        result = complete_daily(user_id, today_str, seed, elapsed_seconds)
+        result = complete_daily(
+            user_id,
+            today_str,
+            seed,
+            elapsed_seconds,
+            elapsed_centiseconds=elapsed_centiseconds,
+        )
         return jsonify(result), 200
 
     if mode in {"infinite", "endless"}:

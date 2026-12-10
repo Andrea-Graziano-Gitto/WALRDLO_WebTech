@@ -25,17 +25,6 @@
     }
   });
 
-  function formatTime(seconds) {
-    if (!Number.isSafeInteger(seconds) || seconds < 0) return "--:--:--";
-
-    const hours = Math.floor(seconds / 3600);
-    const minutes = Math.floor((seconds % 3600) / 60);
-    const remainingSeconds = seconds % 60;
-    return [hours, minutes, remainingSeconds]
-      .map((value) => String(value).padStart(2, "0"))
-      .join(":");
-  }
-
   function selectLevel(level) {
     selectedLevel = level;
 
@@ -43,8 +32,12 @@
     $sizeEl.text(level.size);
     $crowdEl.text(level.crowd);
     $rewardEl.text(level.reward);
-    const recordedTime = formatTime(level.best_time_seconds);
-    $timeEl.text(recordedTime);
+    const recordedCentiseconds = Number.isSafeInteger(level.best_time_centiseconds)
+      ? level.best_time_centiseconds
+      : Number.isSafeInteger(level.best_time_seconds)
+        ? level.best_time_seconds * 100
+        : null;
+    const recordedTime = window.walrdloTime.render($timeEl, recordedCentiseconds);
     $timeEl.attr(
       "aria-label",
       recordedTime === "--:--:--" ? "No recorded level time" : `Recorded level time: ${recordedTime}`
