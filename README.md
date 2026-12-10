@@ -19,8 +19,7 @@ The project is intended for casual players and puzzle fans looking for short ses
 - `website/` contains the browser scripts and frontend resources.
 - `assets/` contains reusable map sprites and the prepared Story scenes.
 - `schema.sql` defines the SQLite tables; `seed.py` inserts the ten Story level records.
-- `tests/` and `app/test_wallet.py` contain backend tests.
-- `instance/` is the runtime location for the SQLite database and generated Daily/Endless scene files.
+- `start.bat` installs the Python dependencies, seeds the Story levels, starts Flask, waits for it to respond, and opens the game in a browser on Windows.
 
 ## Documentation
 

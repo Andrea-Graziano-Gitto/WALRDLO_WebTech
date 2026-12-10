@@ -35,9 +35,9 @@ Run commands from the repository root. Without options, `map_generator.py` uses 
 | `seed` | `"random"` |
 | `tile_w`, `tile_h` | `32`, `16` |
 | `render_scale` | `8.0` |
-| `output_path` | `landscape_iso.png` |
+| `output_path` | Generated PNG destination |
 
-The default run writes `landscape_iso.png` and `landscape_iso_people.json` in the current directory. The output directory must already exist.
+The default run writes a PNG and its matching person-coordinate JSON sidecar in the current directory. The output directory must already exist.
 
 ```powershell
 python python\map_generator.py
@@ -137,6 +137,7 @@ The PNG and JSON are a matched pair. Do not mix outputs from different seeds, co
 
 ## Flask integration
 
-The Flask backend launches `map_generator.py` as a separate process. Daily scenes use the current UTC date seed and reuse the generated image/JSON pair for that date. Infinite scenes use a random seed and produce a new pair for each game request. Flask creates `instance/generated_maps/` before invoking the generator and serves the images from there. Story mode uses the pre-generated image and JSON files registered in SQLite instead.
+The Flask backend launches `map_generator.py` as a separate process. Daily scenes use the current UTC date seed and reuse the generated image/JSON pair for that date. Infinite scenes use a random seed and produce a new pair for each game request. Flask prepares the configured runtime output directory before invoking the generator and serves the images from there. Story mode uses the pre-generated image and JSON files registered in SQLite instead.
 
 See [`../app/README.md`](../app/README.md) for the API, database, and application details.
+On Windows, [`../start.bat`](../start.bat) can install the dependencies, initialize Story level data, start the complete Flask application, and open it in a browser.
