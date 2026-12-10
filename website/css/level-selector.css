@@ -154,16 +154,11 @@
   opacity: 0.55;
 }
 
-/* Back button: distinct opposite palette shift on hover */
-.walrdlo-selector-btn--back {
+/* Recorded level time: keep the previous Back button's visual treatment. */
+.walrdlo-selector-btn--time {
   color: var(--walrdlo-selector-navy);
   background: var(--walrdlo-selector-tint);
-  transition: background-color 140ms ease, color 140ms ease;
-}
-
-.walrdlo-selector-btn--back:hover {
-  color: var(--walrdlo-selector-soft);
-  background: var(--walrdlo-selector-navy-deep);
+  cursor: default;
 }
 
 /* Bottombar level track: fills full width, adjustable gap from central stage */

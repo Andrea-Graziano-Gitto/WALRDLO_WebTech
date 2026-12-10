@@ -34,6 +34,8 @@
   const $winTime = $('#walrdlo-win-time');
   const $winNext = $('#walrdlo-win-next');
   const $negativeFeedback = $('#walrdlo-negative-feedback');
+  const $hintZone = $('#walrdlo-hint-zone');
+  const $helpButton = $('#walrdlo-help-button');
 
   if (!$viewport.length || !$content.length || !$image.length || !$startButton.length || !$startLabel.length || !$timer.length || !$seedLabel.length || !$sceneTitle.length || !$status.length) return;
 
@@ -47,8 +49,13 @@
 
   const urlParams = new URLSearchParams(window.location.search);
   const levelParam = urlParams.get('level');
+  const sourceParam = urlParams.get('source');
   let mode = urlParams.get('mode') || (levelParam ? 'story' : 'daily');
+  if ($helpButton.length && (levelParam || sourceParam === 'story' || mode === 'story')) {
+    $helpButton.prop('hidden', true);
+  }
   let startedAt = null;
+  let usedHelp = false;
   let timerIntervalId = null;
   let scale = 1;
   let x = 0;
@@ -66,6 +73,7 @@
   let readyMessage = '';
   let negativeFeedbackTimeoutId = null;
   const DRAG_THRESHOLD_PX = 5;
+  const HINT_ZONE_SIZE_RATIO = 0.4;
 
   function updateSceneName() {
     if (!$sceneName.length) return;
@@ -93,14 +101,20 @@
     $status.text(message);
   }
 
+  function clearHintZone() {
+    $hintZone.prop('hidden', true).removeClass('is-visible').removeAttr('style');
+  }
+
   function setLoading() {
     $game.attr('data-state', 'loading');
+    clearHintZone();
     $startButton.prop('disabled', true);
     $startLabel.text('Level loading');
     $seedLabel.text('');
     sceneReady = false;
     imageReady = false;
     sceneSeed = '';
+    usedHelp = false;
     peopleColliders = [];
   }
 
@@ -119,6 +133,17 @@
     $content.css('transform', `translate(${x}px, ${y}px) scale(${scale})`);
   }
 
+  function constrainCameraToViewport() {
+    const scaledWidth = image.naturalWidth * scale;
+    const scaledHeight = image.naturalHeight * scale;
+    x = scaledWidth <= viewport.clientWidth
+      ? (viewport.clientWidth - scaledWidth) / 2
+      : Math.max(viewport.clientWidth - scaledWidth, Math.min(0, x));
+    y = scaledHeight <= viewport.clientHeight
+      ? (viewport.clientHeight - scaledHeight) / 2
+      : Math.max(viewport.clientHeight - scaledHeight, Math.min(0, y));
+  }
+
   function fitMap() {
     if (!image.naturalWidth || !image.naturalHeight || !viewport.clientWidth || !viewport.clientHeight) return;
 
@@ -132,6 +157,66 @@
     x = (width - image.naturalWidth * scale) / 2;
     y = (height - image.naturalHeight * scale) / 2;
     renderMap();
+  }
+
+  function createSeededRandom(seed) {
+    let state = 2166136261;
+    for (let i = 0; i < seed.length; i++) {
+      state = Math.imul(state ^ seed.charCodeAt(i), 16777619) >>> 0;
+    }
+
+    return () => {
+      state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+      return state / 4294967296;
+    };
+  }
+
+  function focusHintZone() {
+    if (game.dataset.state !== 'active' || !image.naturalWidth || !image.naturalHeight) return false;
+    const target = peopleColliders.find(person => person.event === 'positive');
+    if (!target) return false;
+
+    const width = image.naturalWidth * HINT_ZONE_SIZE_RATIO;
+    const height = image.naturalHeight * HINT_ZONE_SIZE_RATIO;
+    const halfWidth = width / 2;
+    const halfHeight = height / 2;
+    const radius = Math.min(halfWidth, halfHeight);
+    const random = createSeededRandom(sceneSeed);
+    const angle = random() * Math.PI * 2;
+    const distance = radius * (0.5 + random() * 0.5);
+    const targetX = target.cx;
+    const targetY = (target.y1 + target.y2) / 2;
+    const centerX = Math.max(halfWidth, Math.min(
+      image.naturalWidth - halfWidth,
+      targetX + Math.cos(angle) * distance
+    ));
+    const centerY = Math.max(halfHeight, Math.min(
+      image.naturalHeight - halfHeight,
+      targetY + Math.sin(angle) * distance
+    ));
+    const left = centerX - halfWidth;
+    const top = centerY - halfHeight;
+
+    $hintZone.css({
+      left: `${left}px`,
+      top: `${top}px`,
+      width: `${width}px`,
+      height: `${height}px`
+    }).prop('hidden', false).addClass('is-visible');
+
+    const viewportWidth = viewport.clientWidth;
+    const viewportHeight = viewport.clientHeight;
+    if (!viewportWidth || !viewportHeight) return false;
+    scale = Math.max(0.1, Math.min(4, Math.min(
+      viewportWidth * 0.62 / width,
+      viewportHeight * 0.62 / height
+    )));
+    x = viewportWidth / 2 - (left + width / 2) * scale;
+    y = viewportHeight / 2 - (top + height / 2) * scale;
+    constrainCameraToViewport();
+    renderMap();
+    showStatus('Hint zone revealed. Explore the highlighted area.');
+    return true;
   }
 
   function zoomAt(clientX, clientY, factor) {
@@ -185,6 +270,8 @@
   function startGame() {
     if (game.dataset.state !== 'ready' || startButton.disabled) return;
 
+    clearHintZone();
+    usedHelp = false;
     $game.attr('data-state', 'active');
     $startButton.prop('hidden', true);
     startedAt = Date.now();
@@ -197,6 +284,7 @@
   function winGame() {
     if (game.dataset.state === 'won') return;
     $game.attr('data-state', 'won');
+    clearHintZone();
     dragging = false;
     $viewport.removeClass('is-panning is-person-hover is-negative-hit');
     if (timerIntervalId !== null) {
@@ -229,7 +317,7 @@
     }
     showStatus('Found g1! You win.');
 
-    if (window.walrdloApi) {
+    if (window.walrdloApi && !usedHelp) {
       const elapsedSeconds = startedAt ? Math.max(0, Math.floor((Date.now() - startedAt) / 1000)) : 0;
       const payload = {
         mode,
@@ -317,6 +405,9 @@
     }
 
     if (typeof data.mode === 'string' && data.mode) mode = data.mode;
+    if ($helpButton.length && (levelParam || sourceParam === 'story' || mode === 'story')) {
+      $helpButton.prop('hidden', true);
+    }
     updateSceneName();
     if (typeof data.title === 'string' && data.title) {
       $sceneTitle.text(data.title);
@@ -403,6 +494,14 @@
   });
 
   $startButton.on('click', startGame);
+  window.walrdloFocusHintZone = focusHintZone;
+  window.addEventListener('walrdlo:help-used', () => {
+    if (game.dataset.state !== 'active' || startedAt === null) return;
+    usedHelp = true;
+    startedAt -= 60_000;
+    updateTimer();
+    focusHintZone();
+  });
 
   viewport.addEventListener('wheel', event => {
     if (game.dataset.state !== 'active') return;

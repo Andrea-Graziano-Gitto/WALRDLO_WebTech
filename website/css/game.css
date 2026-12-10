@@ -173,6 +173,30 @@
   -webkit-user-drag: none;
 }
 
+.walrdlo-hint-zone {
+  position: absolute;
+  z-index: 1;
+  border: 3px dashed #fff;
+  border-radius: 1.25rem;
+  outline: 3px solid var(--walrdlo-game-navy);
+  outline-offset: 3px;
+  background: transparent;
+  box-shadow: 0 0 18px 5px rgb(255 255 255 / 70%);
+  pointer-events: none;
+}
+
+.walrdlo-hint-zone::after {
+  position: absolute;
+  inset: 0.6rem;
+  border: 2px dotted var(--walrdlo-game-navy);
+  border-radius: 0.8rem;
+  content: "";
+}
+
+.walrdlo-hint-zone[hidden] {
+  display: none;
+}
+
 .walrdlo-game[data-state="active"] .walrdlo-game-viewport {
   cursor: grab;
 }

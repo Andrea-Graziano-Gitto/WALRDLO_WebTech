@@ -7,8 +7,13 @@
   if (!balanceElement || !statusElement) return;
 
   let authenticated = false;
+  let hasPaidForHelp = false;
+  let isHelpRequestPending = false;
   let isHelpHovered = false;
-  let isHoverHelpMessage = false;
+  let isHelpTooltipVisible = false;
+  let hasHelpFeedback = false;
+  let suppressTooltipUntilPointerLeaves = false;
+  const HELP_HOVER_MESSAGE = ' +1m -20 coins ';
 
   function setStatus(message) {
     statusElement.textContent = message;
@@ -24,7 +29,9 @@
 
   function updateHelpAvailability() {
     if (helpButton) {
-      helpButton.disabled = !authenticated || Boolean(gameElement && gameElement.dataset.state !== 'active');
+      helpButton.disabled = hasPaidForHelp || isHelpRequestPending || !authenticated ||
+        Boolean(gameElement && gameElement.dataset.state !== 'active');
+      helpButton.classList.toggle('is-locked', hasPaidForHelp);
     }
   }
 
@@ -51,11 +58,17 @@
   if (helpButton) {
     helpButton.addEventListener('mouseenter', () => {
       isHelpHovered = true;
+      if (!hasPaidForHelp && !suppressTooltipUntilPointerLeaves && !hasHelpFeedback && statusElement.hidden) {
+        setStatus(HELP_HOVER_MESSAGE);
+        isHelpTooltipVisible = true;
+      }
     });
     helpButton.addEventListener('mouseleave', () => {
       isHelpHovered = false;
-      if (isHoverHelpMessage) {
-        isHoverHelpMessage = false;
+      suppressTooltipUntilPointerLeaves = false;
+      if (isHelpTooltipVisible || hasHelpFeedback) {
+        isHelpTooltipVisible = false;
+        hasHelpFeedback = false;
         setStatus('');
       }
     });
@@ -68,10 +81,14 @@
     }
 
     helpButton.addEventListener('click', async () => {
-      if (helpButton.disabled || (gameElement && gameElement.dataset.state !== 'active')) return;
+      if (hasPaidForHelp || isHelpRequestPending || helpButton.disabled ||
+          (gameElement && gameElement.dataset.state !== 'active')) return;
 
-      helpButton.disabled = true;
-      isHoverHelpMessage = false;
+      isHelpRequestPending = true;
+      updateHelpAvailability();
+      suppressTooltipUntilPointerLeaves = isHelpHovered;
+      isHelpTooltipVisible = false;
+      hasHelpFeedback = false;
       setStatus('');
 
       try {
@@ -79,18 +96,19 @@
         if (!result || typeof result.message !== 'string') {
           throw new Error('The help response was invalid.');
         }
+        hasPaidForHelp = true;
         setBalance(result.coins);
-        isHoverHelpMessage = true;
-        if (isHelpHovered || helpButton.matches(':hover')) setStatus(result.message);
+        window.dispatchEvent(new CustomEvent('walrdlo:help-used'));
       } catch (error) {
+        hasHelpFeedback = true;
         if (error.status === 409) {
-          isHoverHelpMessage = true;
-          if (isHelpHovered || helpButton.matches(':hover')) setStatus(error.message);
+          setStatus(error.message);
         } else {
           setStatus(error.message || 'Unable to use help right now.');
           console.error('WALRDLO help request failed:', error);
         }
       } finally {
+        isHelpRequestPending = false;
         updateHelpAvailability();
       }
     });

@@ -52,6 +52,10 @@
   transition: background-color 140ms ease, transform 140ms ease;
 }
 
+.walrdlo-help-button[hidden] {
+  display: none;
+}
+
 .walrdlo-help-button:hover:not(:disabled) {
   background: var(--walrdlo-game-background, var(--walrdlo-background));
 }
@@ -63,6 +67,10 @@
 .walrdlo-help-button:disabled {
   cursor: not-allowed;
   opacity: 0.55;
+}
+
+.walrdlo-help-button.is-locked {
+  pointer-events: none;
 }
 
 .walrdlo-help-button:focus-visible {

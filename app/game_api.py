@@ -29,6 +29,10 @@ _daily_scene_lock = threading.Lock()
 HELP_COST = 20
 
 
+def _test_coin_grant_enabled() -> bool:
+    return current_app.debug or current_app.config.get("ENABLE_TEST_COIN_GRANT", False)
+
+
 def _load_json_file(relative_path: str) -> dict:
     target = ROOT_DIR / relative_path.lstrip("/")
     if not target.exists():
@@ -143,6 +147,7 @@ def get_scene():
 @game_api_bp.route("/game/start", methods=["POST"])
 def start_game():
     payload = request.get_json(silent=True) or {}
+    session["walrdlo_active_game_help_used"] = False
     return jsonify({"started": True, "mode": payload.get("mode", "daily")}), 200
 
 
@@ -156,6 +161,18 @@ def complete_game():
 
     if not isinstance(elapsed_seconds, int) or elapsed_seconds < 0:
         return jsonify({"error": "elapsed_seconds must be a non-negative integer."}), 400
+
+    if session.pop("walrdlo_active_game_help_used", False):
+        user = get_user_by_id(user_id)
+        if user is None:
+            session.clear()
+            return jsonify({"error": "Authentication required."}), 401
+        return jsonify({
+            "first_completion": False,
+            "coins_awarded": 0,
+            "total_coins": user["coins"],
+            "rewards_blocked": True,
+        }), 200
 
     if mode == "story":
         level_id = payload.get("level_id")
@@ -205,6 +222,7 @@ def use_help():
         }), 409
 
     database.commit()
+    session["walrdlo_active_game_help_used"] = True
     user = get_user_by_id(user_id)
     if user is None:
         session.clear()
@@ -214,3 +232,32 @@ def use_help():
         "message": f"You have used {HELP_COST} coins for help",
         "coins": user["coins"],
     }), 200
+
+
+@game_api_bp.route("/profile/test-coins", methods=["GET", "POST"])
+@login_required
+def test_coin_grant():
+    if not _test_coin_grant_enabled():
+        return jsonify({"error": "Test coin grants are disabled."}), 404
+
+    if request.method == "GET":
+        return jsonify({"enabled": True}), 200
+
+    user_id = int(session["user_id"])
+    database = get_db()
+    result = database.execute(
+        "UPDATE users SET coins = coins + ? WHERE id = ?",
+        (100, user_id),
+    )
+    if result.rowcount != 1:
+        database.rollback()
+        session.clear()
+        return jsonify({"error": "Authentication required."}), 401
+
+    database.commit()
+    user = get_user_by_id(user_id)
+    if user is None:
+        session.clear()
+        return jsonify({"error": "Authentication required."}), 401
+
+    return jsonify({"message": "100 test coins added.", "coins": user["coins"]}), 200

@@ -15,6 +15,7 @@ def create_app(test_config: Optional[dict] = None) -> Flask:
         SECRET_KEY=os.environ.get("WALRDLO_SECRET_KEY", "dev-walrdlo-secret-key"),
         DATABASE=str(ROOT_DIR / "instance" / "walrdlo.sqlite"),
         GENERATED_MAPS_DIR=str(ROOT_DIR / "instance" / "generated_maps"),
+        ENABLE_TEST_COIN_GRANT=os.environ.get("WALRDLO_ENABLE_TEST_COIN_GRANT") == "1",
     )
 
     if test_config is not None:

@@ -13,6 +13,7 @@
   const $rewardEl = $("#walrdlo-level-reward");
   const $imageEl = $("#walrdlo-level-image");
   const $startBtn = $("#walrdlo-level-start");
+  const $timeEl = $("#walrdlo-level-time");
 
   let levels = [];
   let selectedLevel = null;
@@ -24,6 +25,17 @@
     }
   });
 
+  function formatTime(seconds) {
+    if (!Number.isSafeInteger(seconds) || seconds < 0) return "--:--:--";
+
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor((seconds % 3600) / 60);
+    const remainingSeconds = seconds % 60;
+    return [hours, minutes, remainingSeconds]
+      .map((value) => String(value).padStart(2, "0"))
+      .join(":");
+  }
+
   function selectLevel(level) {
     selectedLevel = level;
 
@@ -31,6 +43,12 @@
     $sizeEl.text(level.size);
     $crowdEl.text(level.crowd);
     $rewardEl.text(level.reward);
+    const recordedTime = formatTime(level.best_time_seconds);
+    $timeEl.text(recordedTime);
+    $timeEl.attr(
+      "aria-label",
+      recordedTime === "--:--:--" ? "No recorded level time" : `Recorded level time: ${recordedTime}`
+    );
     $imageEl.removeData("fallbackApplied");
     $imageEl.attr("src", level.image);
     $imageEl.attr("alt", `Level ${level.number} - ${level.name} preview`);
@@ -104,7 +122,10 @@
 
   $startBtn.on("click", () => {
     if (!selectedLevel || selectedLevel.status === "locked") return;
-    const params = new URLSearchParams({ level: String(selectedLevel.id) });
+    const params = new URLSearchParams({
+      level: String(selectedLevel.id),
+      source: "story"
+    });
     if (selectedLevel.seed) {
       params.set("seed", String(selectedLevel.seed));
     }

@@ -1,0 +1,1740 @@
+{
+  "schema_version": 1,
+  "seed": "1KGq7rGPBh",
+  "image": {
+    "path": "landscape_iso.png",
+    "width": 4352,
+    "height": 3040
+  },
+  "people": [
+    {
+      "id": "person-0-7",
+      "character": "m2",
+      "event": "negative",
+      "grid": {
+        "row": 0,
+        "column": 7
+      },
+      "anchor": {
+        "x": 2921,
+        "y": 1376
+      },
+      "bounds": {
+        "x": 2905,
+        "y": 1261,
+        "width": 58,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-1-6",
+      "character": "w4",
+      "event": "negative",
+      "grid": {
+        "row": 1,
+        "column": 6
+      },
+      "anchor": {
+        "x": 2625,
+        "y": 1351
+      },
+      "bounds": {
+        "x": 2618,
+        "y": 1236,
+        "width": 47,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-6-1",
+      "character": "w4",
+      "event": "negative",
+      "grid": {
+        "row": 6,
+        "column": 1
+      },
+      "anchor": {
+        "x": 1393,
+        "y": 1354
+      },
+      "bounds": {
+        "x": 1386,
+        "y": 1239,
+        "width": 47,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-7-0",
+      "character": "w2",
+      "event": "negative",
+      "grid": {
+        "row": 7,
+        "column": 0
+      },
+      "anchor": {
+        "x": 1156,
+        "y": 1382
+      },
+      "bounds": {
+        "x": 1127,
+        "y": 1267,
+        "width": 49,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-2-6",
+      "character": "m1",
+      "event": "negative",
+      "grid": {
+        "row": 2,
+        "column": 6
+      },
+      "anchor": {
+        "x": 2569,
+        "y": 1413
+      },
+      "bounds": {
+        "x": 2552,
+        "y": 1298,
+        "width": 55,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-7-1",
+      "character": "w1",
+      "event": "negative",
+      "grid": {
+        "row": 7,
+        "column": 1
+      },
+      "anchor": {
+        "x": 1247,
+        "y": 1398
+      },
+      "bounds": {
+        "x": 1204,
+        "y": 1283,
+        "width": 50,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-2-7",
+      "character": "w4",
+      "event": "negative",
+      "grid": {
+        "row": 2,
+        "column": 7
+      },
+      "anchor": {
+        "x": 2726,
+        "y": 1511
+      },
+      "bounds": {
+        "x": 2719,
+        "y": 1396,
+        "width": 47,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-7-2",
+      "character": "m4",
+      "event": "negative",
+      "grid": {
+        "row": 7,
+        "column": 2
+      },
+      "anchor": {
+        "x": 1416,
+        "y": 1511
+      },
+      "bounds": {
+        "x": 1399,
+        "y": 1396,
+        "width": 42,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-3-7",
+      "character": "w4",
+      "event": "negative",
+      "grid": {
+        "row": 3,
+        "column": 7
+      },
+      "anchor": {
+        "x": 2517,
+        "y": 1556
+      },
+      "bounds": {
+        "x": 2478,
+        "y": 1441,
+        "width": 47,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-4-6",
+      "character": "w4",
+      "event": "negative",
+      "grid": {
+        "row": 4,
+        "column": 6
+      },
+      "anchor": {
+        "x": 2251,
+        "y": 1526
+      },
+      "bounds": {
+        "x": 2244,
+        "y": 1411,
+        "width": 47,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-6-4",
+      "character": "m4",
+      "event": "negative",
+      "grid": {
+        "row": 6,
+        "column": 4
+      },
+      "anchor": {
+        "x": 1780,
+        "y": 1573
+      },
+      "bounds": {
+        "x": 1763,
+        "y": 1458,
+        "width": 42,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-7-3",
+      "character": "m3",
+      "event": "negative",
+      "grid": {
+        "row": 7,
+        "column": 3
+      },
+      "anchor": {
+        "x": 1579,
+        "y": 1522
+      },
+      "bounds": {
+        "x": 1561,
+        "y": 1407,
+        "width": 36,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-4-7",
+      "character": "m1",
+      "event": "negative",
+      "grid": {
+        "row": 4,
+        "column": 7
+      },
+      "anchor": {
+        "x": 2457,
+        "y": 1589
+      },
+      "bounds": {
+        "x": 2440,
+        "y": 1474,
+        "width": 55,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-7-4",
+      "character": "m1",
+      "event": "negative",
+      "grid": {
+        "row": 7,
+        "column": 4
+      },
+      "anchor": {
+        "x": 1715,
+        "y": 1636
+      },
+      "bounds": {
+        "x": 1678,
+        "y": 1521,
+        "width": 55,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-8-3",
+      "character": "m4",
+      "event": "negative",
+      "grid": {
+        "row": 8,
+        "column": 3
+      },
+      "anchor": {
+        "x": 1366,
+        "y": 1628
+      },
+      "bounds": {
+        "x": 1342,
+        "y": 1513,
+        "width": 42,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-4-8",
+      "character": "w3",
+      "event": "negative",
+      "grid": {
+        "row": 4,
+        "column": 8
+      },
+      "anchor": {
+        "x": 2522,
+        "y": 1642
+      },
+      "bounds": {
+        "x": 2506,
+        "y": 1527,
+        "width": 39,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-5-7",
+      "character": "m1",
+      "event": "negative",
+      "grid": {
+        "row": 5,
+        "column": 7
+      },
+      "anchor": {
+        "x": 2337,
+        "y": 1648
+      },
+      "bounds": {
+        "x": 2320,
+        "y": 1533,
+        "width": 55,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-6-6",
+      "character": "m1",
+      "event": "negative",
+      "grid": {
+        "row": 6,
+        "column": 6
+      },
+      "anchor": {
+        "x": 2074,
+        "y": 1696
+      },
+      "bounds": {
+        "x": 2057,
+        "y": 1581,
+        "width": 55,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-7-5",
+      "character": "m3",
+      "event": "negative",
+      "grid": {
+        "row": 7,
+        "column": 5
+      },
+      "anchor": {
+        "x": 1836,
+        "y": 1700
+      },
+      "bounds": {
+        "x": 1818,
+        "y": 1585,
+        "width": 36,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-8-4",
+      "character": "w1",
+      "event": "negative",
+      "grid": {
+        "row": 8,
+        "column": 4
+      },
+      "anchor": {
+        "x": 1592,
+        "y": 1649
+      },
+      "bounds": {
+        "x": 1586,
+        "y": 1534,
+        "width": 50,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-9-3",
+      "character": "m2",
+      "event": "negative",
+      "grid": {
+        "row": 9,
+        "column": 3
+      },
+      "anchor": {
+        "x": 1280,
+        "y": 1677
+      },
+      "bounds": {
+        "x": 1239,
+        "y": 1562,
+        "width": 58,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-5-8",
+      "character": "m2",
+      "event": "negative",
+      "grid": {
+        "row": 5,
+        "column": 8
+      },
+      "anchor": {
+        "x": 2377,
+        "y": 1737
+      },
+      "bounds": {
+        "x": 2336,
+        "y": 1622,
+        "width": 58,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-6-7",
+      "character": "w2",
+      "event": "negative",
+      "grid": {
+        "row": 6,
+        "column": 7
+      },
+      "anchor": {
+        "x": 2145,
+        "y": 1754
+      },
+      "bounds": {
+        "x": 2126,
+        "y": 1639,
+        "width": 49,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-7-6",
+      "character": "m4",
+      "event": "negative",
+      "grid": {
+        "row": 7,
+        "column": 6
+      },
+      "anchor": {
+        "x": 1876,
+        "y": 1757
+      },
+      "bounds": {
+        "x": 1859,
+        "y": 1642,
+        "width": 42,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-8-5",
+      "character": "m2",
+      "event": "negative",
+      "grid": {
+        "row": 8,
+        "column": 5
+      },
+      "anchor": {
+        "x": 1695,
+        "y": 1706
+      },
+      "bounds": {
+        "x": 1679,
+        "y": 1591,
+        "width": 58,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-0-14",
+      "character": "m3",
+      "event": "negative",
+      "grid": {
+        "row": 0,
+        "column": 14
+      },
+      "anchor": {
+        "x": 3879,
+        "y": 1802
+      },
+      "bounds": {
+        "x": 3862,
+        "y": 1687,
+        "width": 36,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-1-13",
+      "character": "w1",
+      "event": "negative",
+      "grid": {
+        "row": 1,
+        "column": 13
+      },
+      "anchor": {
+        "x": 3613,
+        "y": 1816
+      },
+      "bounds": {
+        "x": 3607,
+        "y": 1701,
+        "width": 50,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-2-12",
+      "character": "m1",
+      "event": "negative",
+      "grid": {
+        "row": 2,
+        "column": 12
+      },
+      "anchor": {
+        "x": 3275,
+        "y": 1793
+      },
+      "bounds": {
+        "x": 3238,
+        "y": 1678,
+        "width": 55,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-7-7",
+      "character": "m4",
+      "event": "negative",
+      "grid": {
+        "row": 7,
+        "column": 7
+      },
+      "anchor": {
+        "x": 2035,
+        "y": 1786
+      },
+      "bounds": {
+        "x": 2018,
+        "y": 1671,
+        "width": 42,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-8-6",
+      "character": "w2",
+      "event": "negative",
+      "grid": {
+        "row": 8,
+        "column": 6
+      },
+      "anchor": {
+        "x": 1737,
+        "y": 1826
+      },
+      "bounds": {
+        "x": 1718,
+        "y": 1711,
+        "width": 49,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-9-5",
+      "character": "m2",
+      "event": "negative",
+      "grid": {
+        "row": 9,
+        "column": 5
+      },
+      "anchor": {
+        "x": 1515,
+        "y": 1771
+      },
+      "bounds": {
+        "x": 1474,
+        "y": 1656,
+        "width": 58,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-10-4",
+      "character": "w4",
+      "event": "negative",
+      "grid": {
+        "row": 10,
+        "column": 4
+      },
+      "anchor": {
+        "x": 1291,
+        "y": 1784
+      },
+      "bounds": {
+        "x": 1252,
+        "y": 1669,
+        "width": 47,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-1-14",
+      "character": "w4",
+      "event": "negative",
+      "grid": {
+        "row": 1,
+        "column": 14
+      },
+      "anchor": {
+        "x": 3656,
+        "y": 1868
+      },
+      "bounds": {
+        "x": 3617,
+        "y": 1753,
+        "width": 47,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-2-13",
+      "character": "w2",
+      "event": "negative",
+      "grid": {
+        "row": 2,
+        "column": 13
+      },
+      "anchor": {
+        "x": 3514,
+        "y": 1877
+      },
+      "bounds": {
+        "x": 3485,
+        "y": 1762,
+        "width": 49,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-3-12",
+      "character": "m4",
+      "event": "negative",
+      "grid": {
+        "row": 3,
+        "column": 12
+      },
+      "anchor": {
+        "x": 3146,
+        "y": 1834
+      },
+      "bounds": {
+        "x": 3129,
+        "y": 1719,
+        "width": 42,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-7-8",
+      "character": "m4",
+      "event": "negative",
+      "grid": {
+        "row": 7,
+        "column": 8
+      },
+      "anchor": {
+        "x": 2155,
+        "y": 1865
+      },
+      "bounds": {
+        "x": 2138,
+        "y": 1750,
+        "width": 42,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-8-7",
+      "character": "m3",
+      "event": "negative",
+      "grid": {
+        "row": 8,
+        "column": 7
+      },
+      "anchor": {
+        "x": 1875,
+        "y": 1862
+      },
+      "bounds": {
+        "x": 1857,
+        "y": 1747,
+        "width": 36,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-9-6",
+      "character": "m3",
+      "event": "negative",
+      "grid": {
+        "row": 9,
+        "column": 6
+      },
+      "anchor": {
+        "x": 1711,
+        "y": 1865
+      },
+      "bounds": {
+        "x": 1693,
+        "y": 1750,
+        "width": 36,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-10-5",
+      "character": "m3",
+      "event": "negative",
+      "grid": {
+        "row": 10,
+        "column": 5
+      },
+      "anchor": {
+        "x": 1374,
+        "y": 1863
+      },
+      "bounds": {
+        "x": 1356,
+        "y": 1748,
+        "width": 36,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-2-14",
+      "character": "m3",
+      "event": "negative",
+      "grid": {
+        "row": 2,
+        "column": 14
+      },
+      "anchor": {
+        "x": 3634,
+        "y": 1919
+      },
+      "bounds": {
+        "x": 3616,
+        "y": 1804,
+        "width": 36,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-3-13",
+      "character": "g1",
+      "event": "positive",
+      "grid": {
+        "row": 3,
+        "column": 13
+      },
+      "anchor": {
+        "x": 3269,
+        "y": 1941
+      },
+      "bounds": {
+        "x": 3233,
+        "y": 1826,
+        "width": 53,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-8-8",
+      "character": "w3",
+      "event": "negative",
+      "grid": {
+        "row": 8,
+        "column": 8
+      },
+      "anchor": {
+        "x": 2069,
+        "y": 1942
+      },
+      "bounds": {
+        "x": 2053,
+        "y": 1827,
+        "width": 39,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-10-6",
+      "character": "w4",
+      "event": "negative",
+      "grid": {
+        "row": 10,
+        "column": 6
+      },
+      "anchor": {
+        "x": 1511,
+        "y": 1912
+      },
+      "bounds": {
+        "x": 1472,
+        "y": 1797,
+        "width": 47,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-11-5",
+      "character": "w1",
+      "event": "negative",
+      "grid": {
+        "row": 11,
+        "column": 5
+      },
+      "anchor": {
+        "x": 1234,
+        "y": 1939
+      },
+      "bounds": {
+        "x": 1191,
+        "y": 1824,
+        "width": 50,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-14-1",
+      "character": "m1",
+      "event": "negative",
+      "grid": {
+        "row": 14,
+        "column": 1
+      },
+      "anchor": {
+        "x": 378,
+        "y": 1835
+      },
+      "bounds": {
+        "x": 341,
+        "y": 1720,
+        "width": 55,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-3-14",
+      "character": "w4",
+      "event": "negative",
+      "grid": {
+        "row": 3,
+        "column": 14
+      },
+      "anchor": {
+        "x": 3425,
+        "y": 2011
+      },
+      "bounds": {
+        "x": 3418,
+        "y": 1896,
+        "width": 47,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-4-12",
+      "character": "m3",
+      "event": "negative",
+      "grid": {
+        "row": 4,
+        "column": 12
+      },
+      "anchor": {
+        "x": 3025,
+        "y": 1905
+      },
+      "bounds": {
+        "x": 3008,
+        "y": 1790,
+        "width": 36,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-4-13",
+      "character": "w1",
+      "event": "negative",
+      "grid": {
+        "row": 4,
+        "column": 13
+      },
+      "anchor": {
+        "x": 3210,
+        "y": 1992
+      },
+      "bounds": {
+        "x": 3167,
+        "y": 1877,
+        "width": 50,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-5-12",
+      "character": "w1",
+      "event": "negative",
+      "grid": {
+        "row": 5,
+        "column": 12
+      },
+      "anchor": {
+        "x": 2972,
+        "y": 1938
+      },
+      "bounds": {
+        "x": 2966,
+        "y": 1823,
+        "width": 50,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-6-11",
+      "character": "m2",
+      "event": "negative",
+      "grid": {
+        "row": 6,
+        "column": 11
+      },
+      "anchor": {
+        "x": 2655,
+        "y": 1993
+      },
+      "bounds": {
+        "x": 2639,
+        "y": 1878,
+        "width": 58,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-7-10",
+      "character": "m1",
+      "event": "negative",
+      "grid": {
+        "row": 7,
+        "column": 10
+      },
+      "anchor": {
+        "x": 2464,
+        "y": 1980
+      },
+      "bounds": {
+        "x": 2447,
+        "y": 1865,
+        "width": 55,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-8-9",
+      "character": "m2",
+      "event": "negative",
+      "grid": {
+        "row": 8,
+        "column": 9
+      },
+      "anchor": {
+        "x": 2177,
+        "y": 2017
+      },
+      "bounds": {
+        "x": 2136,
+        "y": 1902,
+        "width": 58,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-11-6",
+      "character": "w2",
+      "event": "negative",
+      "grid": {
+        "row": 11,
+        "column": 6
+      },
+      "anchor": {
+        "x": 1400,
+        "y": 1994
+      },
+      "bounds": {
+        "x": 1381,
+        "y": 1879,
+        "width": 49,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-4-14",
+      "character": "m1",
+      "event": "negative",
+      "grid": {
+        "row": 4,
+        "column": 14
+      },
+      "anchor": {
+        "x": 3332,
+        "y": 2053
+      },
+      "bounds": {
+        "x": 3295,
+        "y": 1938,
+        "width": 55,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-5-13",
+      "character": "m4",
+      "event": "negative",
+      "grid": {
+        "row": 5,
+        "column": 13
+      },
+      "anchor": {
+        "x": 3112,
+        "y": 2036
+      },
+      "bounds": {
+        "x": 3088,
+        "y": 1921,
+        "width": 42,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-6-12",
+      "character": "w3",
+      "event": "negative",
+      "grid": {
+        "row": 6,
+        "column": 12
+      },
+      "anchor": {
+        "x": 2762,
+        "y": 2003
+      },
+      "bounds": {
+        "x": 2740,
+        "y": 1888,
+        "width": 39,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-7-11",
+      "character": "m1",
+      "event": "negative",
+      "grid": {
+        "row": 7,
+        "column": 11
+      },
+      "anchor": {
+        "x": 2557,
+        "y": 2054
+      },
+      "bounds": {
+        "x": 2540,
+        "y": 1939,
+        "width": 55,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-8-10",
+      "character": "w3",
+      "event": "negative",
+      "grid": {
+        "row": 8,
+        "column": 10
+      },
+      "anchor": {
+        "x": 2269,
+        "y": 2043
+      },
+      "bounds": {
+        "x": 2247,
+        "y": 1928,
+        "width": 39,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-12-6",
+      "character": "m4",
+      "event": "negative",
+      "grid": {
+        "row": 12,
+        "column": 6
+      },
+      "anchor": {
+        "x": 1233,
+        "y": 2038
+      },
+      "bounds": {
+        "x": 1216,
+        "y": 1923,
+        "width": 42,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-13-5",
+      "character": "m3",
+      "event": "negative",
+      "grid": {
+        "row": 13,
+        "column": 5
+      },
+      "anchor": {
+        "x": 1039,
+        "y": 2025
+      },
+      "bounds": {
+        "x": 1022,
+        "y": 1910,
+        "width": 36,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-5-14",
+      "character": "m2",
+      "event": "negative",
+      "grid": {
+        "row": 5,
+        "column": 14
+      },
+      "anchor": {
+        "x": 3142,
+        "y": 2115
+      },
+      "bounds": {
+        "x": 3126,
+        "y": 2000,
+        "width": 58,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-6-13",
+      "character": "m1",
+      "event": "negative",
+      "grid": {
+        "row": 6,
+        "column": 13
+      },
+      "anchor": {
+        "x": 2887,
+        "y": 2111
+      },
+      "bounds": {
+        "x": 2870,
+        "y": 1996,
+        "width": 55,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-7-12",
+      "character": "m1",
+      "event": "negative",
+      "grid": {
+        "row": 7,
+        "column": 12
+      },
+      "anchor": {
+        "x": 2724,
+        "y": 2130
+      },
+      "bounds": {
+        "x": 2687,
+        "y": 2015,
+        "width": 55,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-8-11",
+      "character": "m3",
+      "event": "negative",
+      "grid": {
+        "row": 8,
+        "column": 11
+      },
+      "anchor": {
+        "x": 2485,
+        "y": 2100
+      },
+      "bounds": {
+        "x": 2467,
+        "y": 1985,
+        "width": 36,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-13-6",
+      "character": "m2",
+      "event": "negative",
+      "grid": {
+        "row": 13,
+        "column": 6
+      },
+      "anchor": {
+        "x": 1108,
+        "y": 2097
+      },
+      "bounds": {
+        "x": 1092,
+        "y": 1982,
+        "width": 58,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-14-5",
+      "character": "m3",
+      "event": "negative",
+      "grid": {
+        "row": 14,
+        "column": 5
+      },
+      "anchor": {
+        "x": 837,
+        "y": 2098
+      },
+      "bounds": {
+        "x": 820,
+        "y": 1983,
+        "width": 36,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-6-14",
+      "character": "w1",
+      "event": "negative",
+      "grid": {
+        "row": 6,
+        "column": 14
+      },
+      "anchor": {
+        "x": 3010,
+        "y": 2159
+      },
+      "bounds": {
+        "x": 2967,
+        "y": 2044,
+        "width": 50,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-7-13",
+      "character": "w1",
+      "event": "negative",
+      "grid": {
+        "row": 7,
+        "column": 13
+      },
+      "anchor": {
+        "x": 2810,
+        "y": 2191
+      },
+      "bounds": {
+        "x": 2767,
+        "y": 2076,
+        "width": 50,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-8-12",
+      "character": "m2",
+      "event": "negative",
+      "grid": {
+        "row": 8,
+        "column": 12
+      },
+      "anchor": {
+        "x": 2597,
+        "y": 2211
+      },
+      "bounds": {
+        "x": 2556,
+        "y": 2096,
+        "width": 58,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-9-11",
+      "character": "m3",
+      "event": "negative",
+      "grid": {
+        "row": 9,
+        "column": 11
+      },
+      "anchor": {
+        "x": 2319,
+        "y": 2197
+      },
+      "bounds": {
+        "x": 2302,
+        "y": 2082,
+        "width": 36,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-14-6",
+      "character": "m4",
+      "event": "negative",
+      "grid": {
+        "row": 14,
+        "column": 6
+      },
+      "anchor": {
+        "x": 1071,
+        "y": 2179
+      },
+      "bounds": {
+        "x": 1047,
+        "y": 2064,
+        "width": 42,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-7-14",
+      "character": "w3",
+      "event": "negative",
+      "grid": {
+        "row": 7,
+        "column": 14
+      },
+      "anchor": {
+        "x": 2993,
+        "y": 2221
+      },
+      "bounds": {
+        "x": 2971,
+        "y": 2106,
+        "width": 39,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-8-13",
+      "character": "m4",
+      "event": "negative",
+      "grid": {
+        "row": 8,
+        "column": 13
+      },
+      "anchor": {
+        "x": 2730,
+        "y": 2258
+      },
+      "bounds": {
+        "x": 2713,
+        "y": 2143,
+        "width": 42,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-9-12",
+      "character": "m4",
+      "event": "negative",
+      "grid": {
+        "row": 9,
+        "column": 12
+      },
+      "anchor": {
+        "x": 2447,
+        "y": 2231
+      },
+      "bounds": {
+        "x": 2430,
+        "y": 2116,
+        "width": 42,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-8-14",
+      "character": "w2",
+      "event": "negative",
+      "grid": {
+        "row": 8,
+        "column": 14
+      },
+      "anchor": {
+        "x": 2817,
+        "y": 2306
+      },
+      "bounds": {
+        "x": 2788,
+        "y": 2191,
+        "width": 49,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-9-13",
+      "character": "m4",
+      "event": "negative",
+      "grid": {
+        "row": 9,
+        "column": 13
+      },
+      "anchor": {
+        "x": 2573,
+        "y": 2306
+      },
+      "bounds": {
+        "x": 2549,
+        "y": 2191,
+        "width": 42,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-10-12",
+      "character": "m4",
+      "event": "negative",
+      "grid": {
+        "row": 10,
+        "column": 12
+      },
+      "anchor": {
+        "x": 2292,
+        "y": 2323
+      },
+      "bounds": {
+        "x": 2268,
+        "y": 2208,
+        "width": 42,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-9-14",
+      "character": "m2",
+      "event": "negative",
+      "grid": {
+        "row": 9,
+        "column": 14
+      },
+      "anchor": {
+        "x": 2748,
+        "y": 2371
+      },
+      "bounds": {
+        "x": 2732,
+        "y": 2256,
+        "width": 58,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-10-13",
+      "character": "m2",
+      "event": "negative",
+      "grid": {
+        "row": 10,
+        "column": 13
+      },
+      "anchor": {
+        "x": 2386,
+        "y": 2392
+      },
+      "bounds": {
+        "x": 2370,
+        "y": 2277,
+        "width": 58,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-10-14",
+      "character": "m1",
+      "event": "negative",
+      "grid": {
+        "row": 10,
+        "column": 14
+      },
+      "anchor": {
+        "x": 2530,
+        "y": 2448
+      },
+      "bounds": {
+        "x": 2513,
+        "y": 2333,
+        "width": 55,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-11-13",
+      "character": "m3",
+      "event": "negative",
+      "grid": {
+        "row": 11,
+        "column": 13
+      },
+      "anchor": {
+        "x": 2335,
+        "y": 2408
+      },
+      "bounds": {
+        "x": 2317,
+        "y": 2293,
+        "width": 36,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-12-12",
+      "character": "w2",
+      "event": "negative",
+      "grid": {
+        "row": 12,
+        "column": 12
+      },
+      "anchor": {
+        "x": 2069,
+        "y": 2470
+      },
+      "bounds": {
+        "x": 2050,
+        "y": 2355,
+        "width": 49,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-14-10",
+      "character": "w2",
+      "event": "negative",
+      "grid": {
+        "row": 14,
+        "column": 10
+      },
+      "anchor": {
+        "x": 1568,
+        "y": 2445
+      },
+      "bounds": {
+        "x": 1549,
+        "y": 2330,
+        "width": 49,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-11-14",
+      "character": "w3",
+      "event": "negative",
+      "grid": {
+        "row": 11,
+        "column": 14
+      },
+      "anchor": {
+        "x": 2411,
+        "y": 2477
+      },
+      "bounds": {
+        "x": 2389,
+        "y": 2362,
+        "width": 39,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-12-13",
+      "character": "w1",
+      "event": "negative",
+      "grid": {
+        "row": 12,
+        "column": 13
+      },
+      "anchor": {
+        "x": 2198,
+        "y": 2477
+      },
+      "bounds": {
+        "x": 2192,
+        "y": 2362,
+        "width": 50,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-12-14",
+      "character": "m1",
+      "event": "negative",
+      "grid": {
+        "row": 12,
+        "column": 14
+      },
+      "anchor": {
+        "x": 2240,
+        "y": 2565
+      },
+      "bounds": {
+        "x": 2223,
+        "y": 2450,
+        "width": 55,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-13-13",
+      "character": "w1",
+      "event": "negative",
+      "grid": {
+        "row": 13,
+        "column": 13
+      },
+      "anchor": {
+        "x": 2015,
+        "y": 2590
+      },
+      "bounds": {
+        "x": 2009,
+        "y": 2475,
+        "width": 50,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-14-12",
+      "character": "m1",
+      "event": "negative",
+      "grid": {
+        "row": 14,
+        "column": 12
+      },
+      "anchor": {
+        "x": 1807,
+        "y": 2591
+      },
+      "bounds": {
+        "x": 1790,
+        "y": 2476,
+        "width": 55,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-13-14",
+      "character": "w2",
+      "event": "negative",
+      "grid": {
+        "row": 13,
+        "column": 14
+      },
+      "anchor": {
+        "x": 2121,
+        "y": 2616
+      },
+      "bounds": {
+        "x": 2102,
+        "y": 2501,
+        "width": 49,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-14-13",
+      "character": "m4",
+      "event": "negative",
+      "grid": {
+        "row": 14,
+        "column": 13
+      },
+      "anchor": {
+        "x": 1966,
+        "y": 2628
+      },
+      "bounds": {
+        "x": 1949,
+        "y": 2513,
+        "width": 42,
+        "height": 115
+      }
+    },
+    {
+      "id": "person-14-14",
+      "character": "m3",
+      "event": "negative",
+      "grid": {
+        "row": 14,
+        "column": 14
+      },
+      "anchor": {
+        "x": 2027,
+        "y": 2689
+      },
+      "bounds": {
+        "x": 2009,
+        "y": 2574,
+        "width": 36,
+        "height": 115
+      }
+    }
+  ]
+}
