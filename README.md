@@ -12,7 +12,6 @@ The project is intended for casual players and puzzle fans looking for short ses
 - **Hints and currency:** A hint costs 20 coins and focuses the view on a zone around the target. Using a hint adds 60 seconds to the timer and blocks the completion reward for that game. The Daily challenge awards 10 coins on the first completion for an account on that date.
 - **Frontend and services:** The frontend is served as static HTML, CSS, and JavaScript, with jQuery used by some client scripts. Flask handles page and asset routes, authentication, and game APIs. SQLite stores game and account data. Daily and Endless scenes are rendered by the Python generator; generated person coordinates support the browser's target hit detection.
 
-
 ## Architecture
 
 ```mermaid
@@ -215,3 +214,4 @@ Open <http://127.0.0.1:5000/> in your browser. Alternatively, on Windows, run `s
 - [Flask backend](./app/README.md)
 - [Python map generator](./python/README.md)
 - [Website scripts](./website/README.md)
+
