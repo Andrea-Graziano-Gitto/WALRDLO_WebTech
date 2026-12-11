@@ -1,6 +1,6 @@
 # WALRDLO
 
-WALRDLO is a browser-based hidden-object game. Players search a crowded isometric city scene for `g1`, the positive target. Python generates maps from a collection of visual assets; Flask serves the application and its JSON APIs; SQLite stores accounts, currency, level progress, and daily results.
+WALRDLO is a browser-based hidden-object game. Players search a crowded isometric city scene for our version of Waldo (`g1`, the positive target). Python generates maps from a collection of visual assets; Flask serves the application and its JSON APIs; SQLite stores accounts, currency, level progress, and daily results.
 
 The project is intended for casual players and puzzle fans looking for short sessions and a repeatable daily challenge. The original proposal combined the visual search mechanics of *Where's Waldo?* with the minimalist presentation and daily challenge concept associated with *Wordle*. The implemented game focuses on finding a character in an image: it does not include Wordle-style word guesses or letter-by-letter feedback.
 
@@ -176,7 +176,38 @@ class node_player toneIndigo
 - `website/` contains the browser scripts and frontend resources.
 - `assets/` contains reusable map sprites and the prepared Story scenes.
 - `schema.sql` defines the SQLite tables; `seed.py` inserts the ten Story level records.
-- `start.bat` installs the Python dependencies, seeds the Story levels, starts Flask, waits for it to respond, and opens the game in a browser on Windows.
+- `run.py` starts the Flask development server directly with Python.
+- `start.bat` automates setup, starts Flask, waits for it to respond, and opens the game in a browser on Windows.
+
+## Running locally
+
+From the repository root, create a virtual environment:
+
+```shell
+python -m venv .venv
+```
+
+Activate it with the appropriate command:
+
+```powershell
+# Windows PowerShell
+.\.venv\Scripts\Activate.ps1
+```
+
+```shell
+# macOS / Linux
+source .venv/bin/activate
+```
+
+Then install the dependencies, initialize the Story levels (once), and start the app:
+
+```shell
+python -m pip install -r requirements.txt
+python seed.py
+python run.py
+```
+
+Open <http://127.0.0.1:5000/> in your browser. Alternatively, on Windows, run `start.bat` to automate dependency installation, initialization, and browser launch.
 
 ## Documentation
 
