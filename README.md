@@ -215,3 +215,12 @@ Open <http://127.0.0.1:5000/> in your browser. Alternatively, on Windows, run `s
 - [Python map generator](./python/README.md)
 - [Website scripts](./website/README.md)
 
+## Author and Contributions
+
+This project was developed individually by **Andrea Graziano Gitto** (Student ID: `905148`), who was solely responsible for:
+
+- **Frontend:** HTML, CSS, JavaScript/jQuery UI, interactive canvas zoom/pan, target hit detection, and API integration.
+- **Backend & Database:** Flask application architecture, routing, authentication, game APIs, SQLite schema, and seeding.
+- **Procedural Map Generator:** Python isometric city generation, asset rendering, and entity placement.
+- **Testing & Documentation:** Test suite, setup scripts, and project documentation.
+
